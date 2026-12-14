@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sneakcheck">
+<meta name="theme-color" content="#050805">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>Sneakcheck</title>
+<meta name="claude:search" content="Sneakcheck ist ein persönlicher Release-Kalender für Sneaker-Reselling mit Schuh-Vorschaubildern. Eine Tabelle zeigt kommende Drops mit Datum, Uhrzeit, Retail, Resell-Prognose, Gewinn pro Paar und einer Kaufempfehlung Ja, Vielleicht oder Nein. Dazu Merkliste, Bestand mit Gewinnübersicht und ein Gewinnrechner im dunklen Moos-Grün mit Lime-Akzenten, ähnlich wie Heat Mvmnt oder ein Drop-Kalender.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f5ec,#050805);--surface:light-dark(rgba(255,255,255,.8),rgba(18,26,16,.58));--surface2:light-dark(rgba(246,249,238,.92),rgba(255,255,255,.035));--solid:light-dark(#fff,#0c120b);
+--ink:light-dark(#11170e,#eef3e6);--muted:light-dark(#5d6955,#93a08a);--line:light-dark(rgba(40,60,20,.13),rgba(214,255,150,.09));
+--lime:#c8f26a;--lime2:#a6dc3c;--acc:light-dark(#4d7c0f,#c8f26a);--accbg:light-dark(rgba(166,220,60,.18),rgba(200,242,106,.10));
+--neg:light-dark(#c2410c,#ff8a7a);--negbg:light-dark(rgba(234,88,12,.10),rgba(255,120,100,.10));--warn:light-dark(#a16207,#f2d36b);--warnbg:light-dark(rgba(234,179,8,.14),rgba(242,211,107,.10));
+--nav:light-dark(rgba(255,255,255,.6),rgba(8,12,7,.55));--navink:light-dark(#3f4a37,#9aa892);
+--glowA:light-dark(rgba(166,220,60,.25),rgba(120,170,40,.20));--glowB:light-dark(rgba(110,160,40,.16),rgba(60,100,25,.30));
+--r:20px;--sh:0 1px 0 rgba(255,255,255,.05) inset,0 20px 50px -30px rgba(0,0,0,.6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 Inter,system-ui,sans-serif;letter-spacing:-.005em;overflow-x:clip;font-variant-numeric:tabular-nums}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(55% 45% at 88% 4%,var(--glowA),transparent 70%),radial-gradient(60% 55% at 0% 100%,var(--glowB),transparent 70%)}
+h1,h2,h3{margin:0;text-wrap:balance}h1{font:600 clamp(28px,3.6vw,44px)/1.05 Inter,sans-serif;letter-spacing:-.035em}h2{font:600 22px/1.15 Inter,sans-serif;letter-spacing:-.025em}h3{font:600 16px/1.3 Inter,sans-serif}
+em.serif,.brand b{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;color:var(--acc)}
+a{color:var(--acc)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+.top{display:none}
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.side{background:var(--nav);border-right:1px solid var(--line);padding:22px 14px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:4px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 10px 26px;font:600 20px Inter,sans-serif;letter-spacing:-.03em}
+.brand b{font-size:1.2em}
+.side a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;color:var(--navink);text-decoration:none;font-size:14.5px;font-weight:500;min-height:44px;border:1px solid transparent}
+.side a:hover{background:var(--surface2);color:var(--ink)}
+.side a.on{background:var(--accbg);color:var(--ink);font-weight:600;border-color:light-dark(rgba(77,124,15,.18),rgba(200,242,106,.16))}
+.side a svg{width:18px;height:18px;flex:none}.side a.on svg{color:var(--acc)}
+.side a .n{margin-left:auto;font-size:12px;color:var(--muted)}
+.foot{margin-top:auto;border-top:1px solid var(--line);padding:14px 8px 4px;font-size:12.5px;color:var(--muted);line-height:1.45}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px rgba(200,242,106,.8);margin-right:6px}
+.dot.off{background:#f2c14e;box-shadow:none}
+main{padding:clamp(18px,3vw,36px) clamp(16px,3vw,40px) 80px;max-width:1340px;width:100%}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:35}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.side{padding-top:calc(22px + env(safe-area-inset-top))}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side{position:fixed;left:0;top:0;bottom:0;width:270px;z-index:40;transform:translateX(-100%);transition:transform .2s;background:light-dark(rgba(248,250,242,.97),rgba(7,11,6,.95))}.side.open{transform:none}
+.top{display:flex;position:sticky;top:0;z-index:30;align-items:center;gap:8px;padding:calc(6px + env(safe-area-inset-top)) 10px 6px;min-height:56px;background:light-dark(rgba(243,245,236,.85),rgba(5,8,5,.75));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.top button{background:none;border:0;color:var(--ink);min-width:44px;min-height:44px;font-size:22px;cursor:pointer}.top .brand{padding:0;font-size:18px}}
+</style>
+<header class="top"><button id="menubtn" aria-label="Menü öffnen">☰</button><span class="brand"><svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#c8f26a"/><path d="M6 19.5c0-1.5.8-2.3 2-2.6l3.2-.8 3.3-5.1c.4-.6 1.2-.7 1.7-.2l1.3 1.2 1.3-1c.5-.4 1.2-.2 1.4.4l1 3.2 2 .6c1.3.4 1.8 1.4 1.8 2.6v1.6H6z" fill="#132006"/><path d="M6 21.4h18" stroke="#132006" stroke-width="1.8" stroke-linecap="round"/></svg><span>Sneak<b>check</b></span></span></header>
+<div class="app">
+<aside class="side" id="side" aria-label="Navigation">
+ <div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#c8f26a"/><path d="M6 19.5c0-1.5.8-2.3 2-2.6l3.2-.8 3.3-5.1c.4-.6 1.2-.7 1.7-.2l1.3 1.2 1.3-1c.5-.4 1.2-.2 1.4.4l1 3.2 2 .6c1.3.4 1.8 1.4 1.8 2.6v1.6H6z" fill="#132006"/><path d="M6 21.4h18" stroke="#132006" stroke-width="1.8" stroke-linecap="round"/></svg><span>Sneak<b>check</b></span></div>
+ <a href="#releases" data-v="releases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Releases<span class="n" id="n-rel"></span></a>
+ <a href="#merkliste" data-v="merkliste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" stroke-linejoin="round"/></svg>Merkliste<span class="n" id="n-watch"></span></a>
+ <a href="#raffles" data-v="raffles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8a2 2 0 0 0 0 4v4h16v-4a2 2 0 0 1 0-4V4H4z M10 4v12" stroke-linejoin="round"/></svg>Raffles<span class="n" id="n-raf"></span></a>
+ <a href="#bestand" data-v="bestand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8l8-4 8 4v8l-8 4-8-4z M4 8l8 4 8-4M12 12v8" stroke-linejoin="round"/></svg>Mein Bestand<span class="n" id="n-own"></span></a>
+ <a href="#rechner" data-v="rechner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M16 11v4"/></svg>Gewinnrechner</a>
+ <a href="#tipps" data-v="tipps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Strategie &amp; Steuern</a>
+ <button class="btn sm" id="b-desk" hidden style="margin:0 4px 10px"></button>
+ <div class="foot"><span class="dot" id="syncdot"></span><span id="synctxt">Lokal gespeichert</span><br>Daten-Stand: <b id="stand">14.12.2026</b><br>Neue Drops kommen jeden Morgen automatisch.</div>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+<main id="main">
+
+<style>
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:24px}
+.head p{margin:8px 0 0;color:var(--muted);max-width:62ch}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.btn{appearance:none;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:99px;padding:0 18px;min-height:44px;font:600 14px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;text-decoration:none}
+.btn:hover{border-color:light-dark(rgba(77,124,15,.35),rgba(200,242,106,.35))}
+.btn.pri{background:linear-gradient(180deg,#d9fa8c,var(--lime) 55%,var(--lime2));color:#132006;border-color:rgba(200,242,106,.9);box-shadow:0 0 24px -4px rgba(200,242,106,.55)}
+.btn.sm{min-height:36px;padding:0 13px;font-size:13px}.btn.danger{color:var(--neg)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(200,242,106,.45)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-bottom:22px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:15px 16px;box-shadow:var(--sh);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.kpi .l{font-size:12.5px;color:var(--muted);font-weight:500}.kpi .v{font:600 24px Inter,sans-serif;letter-spacing:-.03em;margin-top:6px;white-space:nowrap}.kpi .s{font-size:12.5px;color:var(--muted);margin-top:2px}
+.kpi.big{grid-column:span 2;cursor:pointer;background:radial-gradient(120% 140% at 100% 0%,rgba(200,242,106,.22),rgba(80,120,30,.14) 35%,transparent 70%),linear-gradient(180deg,#121b0f,#0a1008);border-color:rgba(200,242,106,.22);color:#f1f6e8;box-shadow:0 30px 60px -30px rgba(0,0,0,.8),0 0 50px -20px rgba(200,242,106,.35)}
+.kpi.big .l,.kpi.big .s{color:#a6b39b}.kpi.big .v{font-size:30px;white-space:normal;line-height:1.1}.kpi.big .cd{color:var(--lime);text-shadow:0 0 24px rgba(200,242,106,.5);font-size:15px;font-weight:600;margin-top:6px}
+.pos{color:var(--acc)}.neg{color:var(--neg)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:20px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:99px;padding:3px;background:var(--surface)}
+.seg button{border:0;background:none;color:var(--muted);border-radius:99px;padding:0 14px;min-height:38px;font:600 13px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.seg button.on{background:var(--accbg);color:var(--ink)}
+.inp{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--surface2);min-height:44px}
+.inp:focus-within{border-color:light-dark(rgba(77,124,15,.5),rgba(200,242,106,.55));box-shadow:0 0 0 3px rgba(200,242,106,.16)}
+.inp input,.inp select{flex:1;border:0;background:transparent;color:var(--ink);font:500 16px Inter,sans-serif;padding:8px 12px;width:100%;outline:none}
+.inp select option{background:var(--solid);color:var(--ink)}
+.inp .u{padding-right:12px;color:var(--muted);font-size:13px}
+.tools .inp{border-radius:99px;flex:1 1 220px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:12px;color:var(--muted);font-weight:500}
+td.n,th.n{text-align:right;white-space:nowrap}
+tbody tr{cursor:pointer}tbody tr:hover td{background:var(--surface2)}
+tr.past td{opacity:.45}
+.dt b{display:block;font-weight:600;white-space:nowrap}.dt span{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.nm{display:flex;gap:12px;align-items:center}.nm>div{flex:1}.nm b{display:block;font-weight:600}
+@media(min-width:601px){td.nm{min-width:270px}.tw{overflow-x:auto}}
+.shoe{flex:none;width:76px;height:50px;border-radius:14px;display:grid;place-items:center;background:radial-gradient(80% 90% at 50% 70%,rgba(200,242,106,.22),transparent 70%),var(--surface2);border:1px solid var(--line);overflow:hidden}
+.shoe svg{width:92%;height:auto}.shoe{position:relative}.shoe img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#e9e9e9}.shoe:has(img){background:#e9e9e9}
+.shoe.xl{width:100%;height:200px;border-radius:20px;margin:6px 0 4px}.shoe.xl svg{width:min(78%,380px)}.shoe.xl img{object-fit:contain;background:#fff}
+.gridv{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;box-shadow:var(--sh);display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s;text-align:left;font:inherit;color:inherit;padding:0}
+.tile:hover{border-color:light-dark(rgba(77,124,15,.3),rgba(200,242,106,.3));box-shadow:var(--sh),0 0 40px -18px rgba(200,242,106,.45)}
+.tile .pic{position:relative;aspect-ratio:4/3;background:#e9e9e9;display:grid;place-items:center}
+.tile .pic img{width:100%;height:100%;object-fit:contain}.tile .pic svg{width:86%}
+.tile .pr{position:absolute;left:10px;bottom:10px;background:rgba(20,24,18,.78);color:#fff;font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:8px}
+.tile .pic .amp{position:absolute;right:10px;top:10px;background:light-dark(#fff,#0c120b)}
+.tile .pic .star{position:absolute;left:4px;top:4px;color:#555}.tile .pic .star.on{color:#6a9a12;text-shadow:none}
+.tile .tx{padding:12px 14px 14px;display:flex;flex-direction:column;gap:3px}
+.tile .tx b{font-weight:600;line-height:1.3}.tile .tx .acc{color:var(--acc)}.tile .tx small{color:var(--muted);font-size:12.5px}
+.tile .tx .g{display:flex;justify-content:space-between;font-size:13px;margin-top:6px;padding-top:8px;border-top:1px solid var(--line)}
+@media(max-width:600px){.gridv{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile .tx{padding:10px 11px 12px}.tile .tx b{font-size:14px}.tile .pic .amp{font-size:11px;padding:2px 7px 2px 6px;right:6px;top:6px}}
+.ph{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.ph label{cursor:pointer}.ph input{position:absolute;width:1px;height:1px;opacity:0}.nm .acc{color:var(--acc)}.nm small{color:var(--muted);font-size:12px}
+.amp{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:3px 10px 3px 8px;border-radius:99px;white-space:nowrap}
+.amp i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.a-ja{background:var(--accbg);color:var(--acc)}.a-vielleicht{background:var(--warnbg);color:var(--warn)}.a-nein{background:var(--negbg);color:var(--neg)}
+.heat{display:flex;align-items:center;gap:8px;min-width:90px}.heat .bar{flex:1;height:6px;border-radius:99px;background:var(--surface2);overflow:hidden;border:1px solid var(--line)}
+.heat .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--lime2),var(--lime))}
+.heat b{font-size:12.5px;font-weight:600;width:24px;text-align:right}
+.tag{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted);margin-left:4px;white-space:nowrap;font-weight:500}
+.star{border:0;background:none;cursor:pointer;width:40px;height:40px;border-radius:50%;color:var(--muted);font-size:19px}
+.star.on{color:var(--lime2);text-shadow:0 0 12px rgba(200,242,106,.7)}
+.star:hover{background:var(--surface2)}
+.empty{text-align:center;padding:40px 16px;color:var(--muted)}
+.note{border-radius:14px;padding:10px 14px;font-size:13.5px;background:var(--surface2);border:1px solid var(--line);color:var(--muted);margin-top:14px}
+@media(max-width:600px){main{padding:16px 12px 60px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi .v{font-size:19px}.kpi.big .v{font-size:23px}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--muted);font-size:12px;white-space:normal}.stack td:empty{display:none}.stack td.nm{padding-inline-start:0;display:flex}.stack td.nm::before{display:none}}
+</style>
+
+<section id="v-releases" class="view">
+ <div class="head"><div><h1>Drops, die sich <em class="serif">lohnen</em></h1><p>Kommende Releases mit Uhrzeit, Resell-Prognose und Gewinn pro Paar nach Gebühren. Nur „Ja“ und „Vielleicht“ werden standardmäßig gezeigt.</p></div>
+ <div class="actions"><button class="btn" id="b-icsall">🔔 Ja-Drops in Kalender</button><button class="btn" id="b-fees">Gebühren: <span id="feelbl"></span></button><button class="btn pri" id="b-add">+ Release eintragen</button></div></div>
+ <div class="kpis" id="kpis"></div>
+ <div class="tools">
+  <div class="seg" id="f-rec"><button data-r="lohnt" class="on">Ja + Vielleicht</button><button data-r="ja">Nur Ja</button><button data-r="alle">Alle</button></div>
+  <div class="seg" id="f-time"><button data-t="alle" class="on">Alle Termine</button><button data-t="bald">Nächste 6 Wochen</button></div>
+  <div class="seg" id="f-view"><button data-w="kacheln">Kacheln</button><button data-w="liste">Liste</button></div>
+  <label class="inp"><input id="q" type="search" placeholder="Suchen: Jordan 4, Corteiz, SKU …" aria-label="Suchen"></label>
+ </div>
+ <div class="gridv" id="grid"></div>
+ <div class="card tw" id="tablewrap" style="padding:6px 14px"><table class="stack"><thead><tr><th>Datum / Uhrzeit</th><th>Sneaker</th><th class="n">Retail</th><th class="n">Resell (Prognose)</th><th class="n">Gewinn/Paar</th><th>Empfehlung</th><th>Hype</th><th></th></tr></thead><tbody id="tb"></tbody></table><div class="empty" id="tb-empty" hidden>Keine Releases für diesen Filter.</div></div>
+ <p class="note">Resell-Preise sind Prognosen (meine Einschätzung aus Hype, Stückzahl und vergleichbaren Drops), keine Garantie. Uhrzeiten: SNKRS Europa droppt meist um 9:00 Uhr; Shops wie Corteiz haben eigene Zeiten. Retail in Euro: wo der EU-Preis noch nicht bekannt ist, geschätzt.</p>
+</section>
+
+<section id="v-merkliste" class="view" hidden>
+ <div class="head"><div><h1>Merk<em class="serif">liste</em></h1><p>Deine markierten Drops mit Countdown. Tippe auf einen Eintrag für Details, Kalender-Eintrag und Gekauft-Button.</p></div></div>
+ <div id="watchlist"></div>
+</section>
+
+<style>
+.rf{display:flex;flex-direction:column;gap:14px}
+.rfc{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:start}
+.rfc .shoe{width:120px;height:80px}
+.rfl{display:flex;flex-direction:column;margin-top:8px}
+.rfi{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.rfi a{font-weight:600;text-decoration:none;color:var(--ink)}.rfi a:hover{color:var(--acc)}.rfi small{color:var(--muted);flex-basis:100%;padding-left:34px;margin-top:-4px}
+.rfi .sp{margin-left:auto}
+.chk{width:24px;height:24px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface2);display:grid;place-items:center;cursor:pointer;color:#132006;font-weight:700;font-size:14px;flex:none}
+.chk.on{background:var(--lime);border-color:var(--lime)}
+.s-offen{background:var(--accbg);color:var(--acc)}.s-pruefen{background:var(--surface2);color:var(--muted);border:1px solid var(--line)}.s-bald{background:var(--warnbg);color:var(--warn)}.s-zu{background:var(--negbg);color:var(--neg)}
+@media(max-width:600px){.rfc{grid-template-columns:minmax(0,1fr)}.rfc .shoe{width:100%;height:120px}}
+</style>
+<section id="v-raffles" class="view" hidden>
+ <div class="head"><div><h1>Raf<em class="serif">fles</em></h1><p>Wo du dich für die lohnenden Drops eintragen kannst. Hake ab, wo du schon drin bist – so behältst du den Überblick.</p></div></div>
+ <div class="kpis" id="rkpis"></div>
+ <div class="rf" id="raflist"></div>
+ <p class="note">„Offen“ = bestätigt offen. „Prüfen“ = Shop macht bei solchen Drops meist eine Raffle, ob sie schon läuft, siehst du auf der Seite. Die Liste wird täglich aktualisiert.</p>
+</section>
+
+<style>
+.own{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.own .card{display:flex;flex-direction:column;gap:10px}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mini div{font-size:12px;color:var(--muted)}.mini b{display:block;font-size:15.5px;color:var(--ink);font-weight:600;white-space:nowrap}
+.st{font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap}.st-o{background:var(--warnbg);color:var(--warn)}.st-s{background:var(--accbg);color:var(--acc)}
+.prog{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:8px}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--lime2),var(--lime))}
+.prog.w i{background:linear-gradient(90deg,#e0a53a,#f2d36b)}
+</style>
+<section id="v-bestand" class="view" hidden>
+ <div class="head"><div><h1>Mein <em class="serif">Bestand</em></h1><p>Gekaufte Paare, erwarteter Wert und echter Gewinn nach Verkauf.</p></div><div class="actions"><button class="btn pri" id="b-addpair">+ Paar eintragen</button></div></div>
+ <div class="kpis" id="okpis"></div>
+ <div class="own" id="ownlist"></div>
+ <div class="card" style="margin-top:16px" id="dac7"></div>
+</section>
+
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px;align-items:start}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}.form .full{grid-column:1/-1}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--muted);font-weight:500}
+.res{display:flex;flex-direction:column;gap:2px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.row b{white-space:nowrap}
+.bigp{font:600 clamp(34px,5vw,48px)/1 Inter,sans-serif;letter-spacing:-.04em;margin:6px 0 4px}
+@media(max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="v-rechner" class="view" hidden>
+ <div class="head"><div><h1>Gewinn<em class="serif">rechner</em></h1><p>Lohnt sich ein Paar? Retail, erwarteter Verkaufspreis und Gebühren eingeben.</p></div></div>
+ <div class="calc">
+  <div class="card"><div class="form">
+   <label class="f full">Release übernehmen<span class="inp"><select id="c-pick"><option value="">– eigener Wert –</option></select></span></label>
+   <label class="f">Kaufpreis (Retail)<span class="inp"><input id="c-buy" type="number" inputmode="decimal" value="220"><span class="u">€</span></span></label>
+   <label class="f">Erwarteter Verkaufspreis<span class="inp"><input id="c-sell" type="number" inputmode="decimal" value="290"><span class="u">€</span></span></label>
+   <label class="f">Plattform-Gebühren gesamt<span class="inp"><input id="c-fee" type="number" inputmode="decimal" step="0.5"><span class="u">%</span></span></label>
+   <label class="f">Versand + Verpackung<span class="inp"><input id="c-ship" type="number" inputmode="decimal"><span class="u">€</span></span></label>
+   <label class="f">Versand beim Kauf<span class="inp"><input id="c-inship" type="number" inputmode="decimal" value="0"><span class="u">€</span></span></label>
+   <label class="f">Anzahl Paare<span class="inp"><input id="c-qty" type="number" inputmode="numeric" value="1" min="1"></span></label>
+  </div></div>
+  <div class="card res" id="c-out"></div>
+ </div>
+</section>
+
+<style>
+.tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.tips h3{margin-bottom:8px}.tips p,.tips li{color:var(--muted);font-size:14.5px}.tips ul{padding-left:18px;margin:0}.tips li{margin:4px 0}
+</style>
+<section id="v-tipps" class="view" hidden>
+ <div class="head"><div><h1>Strategie &amp; <em class="serif">Steuern</em></h1><p>Warum gerade so viel Langweiliges rauskommt und worauf du dich stattdessen konzentrieren solltest.</p></div></div>
+ <div class="tips">
+  <div class="card"><h3>Was sich 2026/27 noch lohnt</h3><ul><li>Collabs mit kleiner Auflage: Travis Scott, Corteiz, MoMA, Skateshop-SB.</li><li>Premium- oder Nummer-limitierte Jordans (z. B. BIN 23).</li><li>Women's-Releases in großen Größen – Männer kaufen sie.</li><li>Kobe Protros nur zum Retail und schnell verkaufen.</li></ul></div>
+  <div class="card"><h3>Was du meiden solltest</h3><ul><li>General Releases in voller Größenrange („Full Family“).</li><li>Team-Farben-Retros (Knicks, Hornets usw.) – landen oft im Sale.</li><li>Paare halten und auf Wertsteigerung hoffen: viele GRs fallen nach 2–4 Wochen unter Retail.</li></ul></div>
+  <div class="card"><h3>Chancen erhöhen</h3><ul><li>Jede Raffle mitnehmen: SNKRS, Corteiz, Skateshops, große Händler.</li><li>Release-Zeit im Kalender speichern (Button in jedem Release).</li><li>Größen nach Marge wählen: kleine und sehr große Größen sind oft knapper.</li><li>Sofort nach Lieferung verkaufen, solange die Nachfrage frisch ist.</li></ul></div>
+  <div class="card"><h3>Als App nutzen</h3><ul><li><b>iPhone:</b> Diese Seite in Safari öffnen → Teilen → „Zum Home-Bildschirm“. Danach startet Sneakcheck im Vollbild wie eine App.</li><li><b>Android:</b> In Chrome öffnen → ⋮ → „App installieren“.</li><li><b>Mac/PC:</b> In Chrome oder Edge öffnen → in der Adressleiste auf „Installieren“ klicken. In Safari auf dem Mac: Ablage → „Zum Dock hinzufügen“.</li><li><b>Erinnerungen:</b> „🔔 Ja-Drops in Kalender“ – du wirst am Vortag und 30 Min vor dem Drop erinnert.</li></ul></div>
+  <div class="card"><h3>Steuern (Deutschland)</h3><p>Wer regelmäßig mit Gewinnabsicht verkauft, ist schnell gewerblich unterwegs: Gewerbeanmeldung, Gewinn in der Einkommensteuer, ggf. Umsatzsteuer. Plattformen melden dich ans Finanzamt, sobald du 30 Verkäufe oder 2.000 € Umsatz im Jahr erreichst (DAC7). Der Zähler unter „Mein Bestand“ zeigt, wo du stehst. Ich bin kein Steuerberater – bei mehr Volumen lohnt sich ein kurzer Termin.</p></div>
+ </div>
+</section>
+
+</main>
+</div>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(3,5,3,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:14px;z-index:50}
+.dlg{background:light-dark(rgba(255,255,255,.96),rgba(14,20,12,.94));border:1px solid var(--line);border-radius:24px;max-width:560px;width:100%;padding:22px;max-height:88vh;overflow:auto;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 60px -30px rgba(200,242,106,.35)}
+.dlg h2{margin:6px 0 4px}.dlg .sub{color:var(--muted);font-size:13.5px}
+.dlg .sec{margin-top:14px}.dlg .sec h3{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:4px}.dlg .sec p{margin:0;font-size:14.5px}
+.dlg .actions{margin-top:18px;justify-content:flex-end}
+.dlg .src a{display:block;font-size:13px;overflow-wrap:anywhere;margin:2px 0}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#121b0f;color:#eef3e6;border:1px solid rgba(200,242,106,.25);padding:10px 18px;border-radius:99px;font-size:14px;z-index:60}
+</style>
+<div id="ov" class="ov" hidden><div class="dlg" role="dialog" aria-modal="true" id="dlg"></div></div>
+<div id="toast" class="toast" hidden></div>
+
+<script type="application/json" id="seed">{"stand": "14.12.2026", "releases": [
+{"id": "pink-thunder", "name": "Air Jordan 4 Retro (W)", "nick": "Pink Thunder", "brand": "Jordan", "sku": "HV0823-001", "date": "2026-12-19", "time": "09:00", "usd": 215, "eur": 210, "lo": 250, "hi": 320, "rec": "vielleicht", "heat": 80, "stock": "Women's · SNKRS + Jordan-Händler", "where": "SNKRS, Jordan-Händler (Raffles)", "why": "Erster Thunder-AJ4 in Women's-Größen, Holiday-Timing. Women's-Größen bis 15.5 (≈ Herren 14) ziehen viele Männer an – dort liegt die Marge.", "risk": "Women's GR mit großer Stückzahl – mittlere Größen oft nur knapp über Retail.", "tip": "Nur große Women's-Größen (ab W 10) kaufen und in den ersten 2 Wochen verkaufen.", "ok": true, "src": ["https://sneakernews.com/2026/11/19/pink-thunder-jordan-4s/", "https://stockx.com/air-jordan-4-retro-rust-pink-thunder-womens"], "cut": "mid", "col": ["#1c1c1c", "#e8a6a0", "#f3d6d0"], "img": "shoes/pink-thunder.jpg"}, 
+{"id": "kyle-sb95", "name": "Kyle Wilson x Nike SB Air Max 95", "nick": "Varsity Maze", "brand": "Nike SB", "sku": "TBA", "date": "2026-12-19", "time": "09:00", "usd": 190, "eur": 200, "lo": 200, "hi": 260, "rec": "nein", "heat": 60, "stock": "Skateshops ab 15.12., SNKRS 19.12.", "where": "Skateshops (Raffles), SNKRS", "why": "SB-Collab, Skateshop-Kontingente sind klein.", "risk": "Mit 200 € EU-Preis bleibt nach Gebühren kaum etwas übrig; SB Air Max 95 läuft schwächer als SB Dunks.", "tip": "Über Skateshop-Raffles versuchen, nicht über Reseller einkaufen.", "ok": true, "src": ["https://www.dripunc.com/release-dates/"], "cut": "low", "col": ["#8f969c", "#2b2b2b", "#f2f2f2"], "img": "shoes/kyle-sb95.jpg"}, 
+{"id": "aj8-knicks", "name": "Air Jordan 8 Retro", "nick": "Knicks", "brand": "Jordan", "sku": "–", "date": "2026-12-24", "time": "", "usd": 215, "eur": 215, "lo": 170, "hi": 215, "rec": "nein", "heat": 40, "stock": "Breite Verfügbarkeit", "where": "Foot Locker, Nike", "why": "Teamfarben-Retro ohne Knappheit.", "risk": "Landet vermutlich im Sale.", "tip": "Nur zum Tragen kaufen.", "ok": true, "src": ["https://www.dripunc.com/release-dates/"], "cut": "mid", "col": ["#1d3f94", "#f58426", "#f4f4f4"]}, 
+{"id": "kobe-coals", "name": "Nike Kobe 6 Protro", "nick": "Coals", "brand": "Nike", "sku": "IO6261-001", "date": "2026-12-25", "time": "09:00", "usd": 190, "eur": 190, "lo": 210, "hi": 260, "rec": "vielleicht", "heat": 70, "stock": "General Release", "where": "SNKRS, Foot Locker, Hibbett", "why": "Kobe-Christmas-Release auf dem stärksten Kobe-Modell. Weihnachts-Kobes waren früher sichere Gewinner.", "risk": "Als GR gibt es viel Ware – nach einem Restock kann der Preis unter Retail fallen.", "tip": "Nur zum Retail mitnehmen und schnell verkaufen.", "ok": true, "src": ["https://hypebeast.com/2026/12/nike-kobe-6-protro-coals-io6261-001-release-info", "https://www.sneakerfiles.com/nike-kobe-6-protro-coals/"], "cut": "low", "col": ["#161616", "#3ddc5a", "#7b3fe4"], "img": "shoes/kobe-coals.jpg"}, 
+{"id": "corteiz-black-widow", "name": "Corteiz x Nike Shox R419", "nick": "Black Widow", "brand": "Nike", "sku": "IQ9951-002", "date": "2026-12-25", "time": "17:19", "usd": 190, "eur": 215, "lo": 280, "hi": 360, "rec": "ja", "heat": 88, "stock": "Corteiz-Webstore, Registrierung auf r419.com", "where": "corteiz.com (vorher auf r419.com registrieren)", "why": "Letzter Teil der Shox-Trilogie, dunkelste und meist gefragteste Farbe. Corteiz-Drops sind in Minuten weg; der Silver lag auf Marktplätzen schon über Retail.", "risk": "Shox ist für Corteiz neu – weniger Hype als bei den Air Max 95. Versand und evtl. Zoll aus UK.", "tip": "Pünktlich um 17:19 auf corteiz.com sein (Weihnachten!).", "ok": true, "src": ["https://captaincreps.com/corteiz-has-plans-for-your-christmas-afternoon-the-black-widow-shox-r419/", "https://thesolesupplier.co.uk/news/corteiz-x-nike-apparel-leak-hints-at-autumn-2026-takeover/"], "cut": "low", "col": ["#151515", "#c8102e", "#c4c8cc"], "raffles": [{"shop": "Corteiz – Registrierung r419.com", "url": "https://r419.com", "status": "offen", "note": "Vor dem Drop am 25.12. um 17:19 registrieren"}], "noShops": true}, 
+{"id": "bin23", "name": "Air Jordan 4 Premio", "nick": "BIN 23", "brand": "Jordan", "sku": "JA3588-200", "date": "2026-12-26", "time": "09:00", "usd": 355, "eur": 360, "lo": 550, "hi": 750, "rec": "ja", "heat": 87, "stock": "Stark limitiert (Berichte: ca. 2.300 Paare)", "where": "SNKRS, ausgewählte Jordan-Händler", "why": "Premium-AJ4 mit Holz-Schuhspannern, nummeriert, ca. 2.300 Paare. Auf StockX wird er schon vor Release weit über Retail gehandelt.", "risk": "Hoher Einsatz (355 $). Ist die Stückzahl größer als gemeldet, bleibt wenig Luft.", "tip": "Jede Raffle mitnehmen – Gewinnchance klein, Marge pro Paar hoch.", "ok": true, "src": ["https://sneakerbardetroit.com/air-jordan-4-bin-23/", "https://www.complex.com/sneakers/a/victor-deng/bin-23-air-jordan-4-everything-you-need-to-know"], "cut": "mid", "col": ["#6b4a32", "#b3202a", "#e9dcc4"]}, 
+{"id": "cpfm-cave", "name": "CPFM x Nike Flea 1", "nick": "Cave Purple", "brand": "Nike", "sku": "–", "date": "2026-12-31", "time": "", "usd": 180, "eur": 180, "lo": 170, "hi": 230, "rec": "nein", "heat": 45, "stock": "CPFM-Webstore, SNKRS", "where": "CPFM, SNKRS", "why": "CPFM-Name zieht, aber Flea 1 ohne Travis lief zuletzt eher schwach.", "risk": "Nach Gebühren kaum Gewinn.", "tip": "Nur bei sehr günstiger Größe.", "ok": true, "src": ["https://www.sneakerfiles.com/release-dates/"], "cut": "low", "col": ["#5b3f7a", "#c9b8e0", "#dedad6"]}, 
+{"id": "superstar-doom", "name": "adidas Superstar", "nick": "Doctor Doom", "brand": "adidas", "sku": "LA8469", "date": "2026-12-31", "time": "", "usd": null, "eur": 120, "lo": 100, "hi": 140, "rec": "nein", "heat": 35, "stock": "Marvel-Kollektion, breit", "where": "adidas", "why": "Marvel-Tie-in, aber Superstar hat kaum Resell-Nachfrage.", "risk": "Retail noch nicht bekannt.", "tip": "–", "ok": false, "src": ["https://soleback.com/en/articles/sneaker-releases-december-2026"], "cut": "low", "col": ["#9aa3a8", "#2f6b3a", "#f4f4f4"]}, 
+{"id": "aj8-hornets", "name": "Air Jordan 8 Retro", "nick": "Hornets", "brand": "Jordan", "sku": "JF9225-001", "date": "2027-01-02", "time": "09:00", "usd": 215, "eur": 215, "lo": 170, "hi": 220, "rec": "nein", "heat": 40, "stock": "General Release", "where": "SNKRS, Jordan-Händler", "why": "Chris-Paul-PE-inspirierter AJ8, aber AJ8 hat wenig Resell-Druck.", "risk": "Sale-Kandidat.", "tip": "–", "ok": true, "src": ["https://sneakerbardetroit.com/air-jordan-8-hornets-2027/"], "cut": "mid", "col": ["#1a1a1a", "#00788c", "#f2a900"]}, 
+{"id": "aj14-chartreuse", "name": "Air Jordan 14 Retro", "nick": "Chartreuse", "brand": "Jordan", "sku": "IX0206-001", "date": "2027-01-09", "time": "09:00", "usd": 215, "eur": 215, "lo": 160, "hi": 210, "rec": "nein", "heat": 35, "stock": "General Release", "where": "SNKRS, Jordan-Händler", "why": "AJ14-Retros fallen meist unter Retail.", "risk": "Quellen nennen 9. oder 16. Januar.", "tip": "–", "ok": false, "src": ["https://justfreshkicks.com/air-jordan-release-dates/"], "cut": "low", "col": ["#4a4d50", "#c8e03c", "#1c1c1c"]}, 
+{"id": "aj4-spotlight", "name": "Air Jordan 4 Retro (W)", "nick": "Spotlight", "brand": "Jordan", "sku": "HV0823-002", "date": "2027-01-15", "time": "09:00", "usd": 220, "eur": 220, "lo": 220, "hi": 280, "rec": "nein", "heat": 65, "stock": "Women's", "where": "SNKRS, Jordan-Händler", "why": "Schwarz/Silber-AJ4 in Women's – große Größen gehen an Männer.", "risk": "Nach Gebühren nur in sehr großen Größen ein kleiner Gewinn.", "tip": "Nur große Größen.", "ok": true, "src": ["https://justfreshkicks.com/air-jordan-release-dates/"], "cut": "mid", "col": ["#1c1c1c", "#c0c4c8", "#e6e6e6"]}, 
+{"id": "aj3-utility", "name": "Air Jordan 3 Retro", "nick": "Utility", "brand": "Jordan", "sku": "IX0198-001", "date": "2027-01-16", "time": "09:00", "usd": 215, "eur": 215, "lo": 160, "hi": 210, "rec": "nein", "heat": 35, "stock": "General Release", "where": "SNKRS, Jordan-Händler", "why": "Gewöhnlicher AJ3 ohne Collab.", "risk": "Sale-Kandidat.", "tip": "–", "ok": true, "src": ["https://justfreshkicks.com/air-jordan-release-dates/"], "cut": "mid", "col": ["#1c1c1c", "#d4202c", "#f0f0f0"]}, 
+{"id": "aj3-fty", "name": "Air Jordan 3 Retro", "nick": "Free The Youth", "brand": "Jordan", "sku": "IU0737-001", "date": "2027-01-22", "time": "09:00", "usd": 225, "eur": 225, "lo": 240, "hi": 320, "rec": "vielleicht", "heat": 65, "stock": "Collab, Stückzahl unklar", "where": "Free The Youth, SNKRS", "why": "Collab-AJ3s halten ihren Wert meist besser als GRs.", "risk": "Details und Stückzahl noch unklar.", "tip": "Bei Raffles mitmachen, kurz vorher Hype prüfen.", "ok": false, "src": ["https://www.soleretriever.com/sneaker-release-dates/jordan"], "cut": "mid", "col": ["#2a2a2a", "#e7e2d6", "#f0ece4"]}, 
+{"id": "aj12-obsidian", "name": "Air Jordan 12 Retro OG", "nick": "Obsidian", "brand": "Jordan", "sku": "CT8013-401", "date": "2027-01-23", "time": "09:00", "usd": 215, "eur": 215, "lo": 180, "hi": 230, "rec": "nein", "heat": 50, "stock": "General Release", "where": "SNKRS, Jordan-Händler", "why": "Beliebte OG-Farbe, aber großer Retro-Run.", "risk": "Kaum Marge nach Gebühren.", "tip": "–", "ok": true, "src": ["https://www.soleretriever.com/sneaker-release-dates/jordan"], "cut": "mid", "col": ["#1f2a44", "#8fb8de", "#f4f4f4"]}, 
+{"id": "aj4-musik", "name": "Air Jordan 4 Retro OG", "nick": "Musik", "brand": "Jordan", "sku": "JA8136-200", "date": "2027-01-30", "time": "09:00", "usd": 230, "eur": 230, "lo": 210, "hi": 270, "rec": "nein", "heat": 60, "stock": "General Release, volle Größenrange", "where": "Nike, Foot Locker u. a.", "why": "Auffälliges Hip-Hop-Design, aber offizieller General Release.", "risk": "Viel Ware → wenig Marge.", "tip": "Nur wenn der Hype kurz vorher deutlich steigt.", "ok": true, "src": ["https://justfreshkicks.com/air-jordan-4-musik-ja8136-200/"], "cut": "mid", "col": ["#c9b48a", "#d4a72c", "#1c1c1c"]}, 
+{"id": "moma-aj1", "name": "MoMA x Air Jordan 1 High OG", "nick": "3 Farben", "brand": "Jordan", "sku": "JF3014-001/-002/-003", "date": "2027-03-20", "time": "", "usd": 205, "eur": 205, "lo": 280, "hi": 400, "rec": "ja", "heat": 93, "stock": "Vermutlich MoMA-exklusiv + SNKRS", "where": "MoMA Design Store, SNKRS", "why": "Erste MoMA-Jordan-Collab, AJ1 High OG, 10 Jahre Nike x MoMA.", "risk": "Datum nicht offiziell bestätigt.", "tip": "MoMA-Newsletter abonnieren.", "ok": false, "src": ["https://www.hotnewhiphop.com/1014776-moma-x-air-jordan-1-high-sneaker-news", "https://sneakernews.com/2026/08/19/moma-air-jordan-1-2027/"], "cut": "high", "col": ["#1a1a1a", "#e8722a", "#f4f4f4"], "raffles": [{"shop": "MoMA Design Store", "url": "https://store.moma.org", "status": "bald", "note": "Newsletter abonnieren, Release-Modus noch offen"}]}, 
+{"id": "ts-flea", "name": "Travis Scott x CPFM x Nike Flea 1", "nick": "Cactus Jack", "brand": "Nike", "sku": "IX7250-200", "date": null, "dlabel": "Frühjahr 2027", "time": "", "usd": 180, "eur": 180, "lo": 350, "hi": 550, "rec": "ja", "heat": 95, "stock": "Travis + CPFM + Nike, sehr gefragt", "where": "SNKRS, Travis-Scott-Shop, CPFM", "why": "Drei der größten Namen in einem Schuh – Travis-Collabs verkaufen sich praktisch immer über Retail.", "risk": "Kein genaues Datum.", "tip": "Travis-Shop-Newsletter + SNKRS-Benachrichtigung an.", "ok": false, "src": ["https://hypebeast.com/2026/5/travis-scott-cpfm-nike-flea-1-cactus-jack-spring-2027-ix7250-200-release-info-reports"], "cut": "low", "col": ["#b8a77a", "#2f3b2c", "#e8dfcf"]}, 
+{"id": "ts-aj1-chicago", "name": "Travis Scott x Air Jordan 1 Low OG", "nick": "Chicago", "brand": "Jordan", "sku": "TBA", "date": null, "dlabel": "2027", "time": "", "usd": 150, "eur": 150, "lo": 600, "hi": 900, "rec": "ja", "heat": 96, "stock": "Leak, extrem gefragt", "where": "Travis-Scott-Shop, SNKRS", "why": "Chicago-Farbe auf dem Travis AJ1 Low – das wohl begehrteste Paar 2027.", "risk": "Nur Leaks; Datum und Preis nicht offiziell.", "tip": "Bei jeder Raffle eintragen.", "ok": false, "src": ["https://sneakernews.com/2026/09/14/travis-scott-air-jordan-1-low-og-red-chicago/"], "cut": "low", "col": ["#f4f2ec", "#c8102e", "#efe6d2"]}, 
+{"id": "crazy-flames", "name": "Jalen Williams x adidas Crazy Energy", "nick": "Flames", "brand": "adidas", "sku": "HQ5571", "date": "2026-12-15", "time": "", "usd": 150, "eur": 150, "lo": 110, "hi": 150, "rec": "nein", "heat": 30, "stock": "Breit", "where": "adidas", "why": "Performance-Signature ohne Resell-Markt.", "risk": "–", "tip": "–", "ok": true, "src": ["https://www.dripunc.com/release-dates/"], "cut": "low", "col": ["#e2412b", "#f7b32b", "#1c1c1c"]}]}</script>
+
+<script>
+{
+const TODAY=new Date();
+const SEED=JSON.parse(document.getElementById('seed').textContent);
+let REL=SEED.releases.slice(),MINE={},SET={fee:12,ship:7};
+let db=null,uid=null,FR='lohnt',FT='alle',Q='';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=v=>v==null||isNaN(v)?'–':Math.round(v).toLocaleString('de-DE')+' €';
+const sgn=v=>(v>0?'+':'')+eur(v);
+const WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
+const dObj=r=>{if(!r.date)return null;const[y,m,d]=r.date.split('-').map(Number);const[h,mi]=(r.time||'23:59').split(':').map(Number);return new Date(y,m-1,d,h,mi)};
+const dTxt=r=>{const d=dObj(r);if(!d)return esc(r.dlabel||'TBA');return WD[d.getDay()]+', '+d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'2-digit'})};
+const mid=r=>(Number(r.lo)+Number(r.hi))/2;
+const net=(sell,buy)=>sell*(1-SET.fee/100)-SET.ship-buy;
+const prof=r=>net(mid(r),Number(r.eur));
+const cd=r=>{const d=dObj(r);if(!d)return 'Datum offen';const ms=d-new Date();if(ms<0)return 'bereits erschienen';const dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),mm=Math.floor(ms%36e5/6e4);return dd>0?'noch '+dd+' T '+hh+' Std':'noch '+hh+' Std '+mm+' Min'};
+const allRel=()=>REL.concat(Object.values(MINE).filter(m=>m.kind==='rel').map(m=>m.r));
+const byId=id=>allRel().find(r=>r.id===id);
+const recTxt={ja:'Ja',vielleicht:'Vielleicht',nein:'Nein'};
+const amp=r=>`<span class="amp a-${esc(r.rec)}"><i></i>${recTxt[r.rec]||'–'}</span>`;
+const isWatch=id=>!!MINE['w_'+id];
+const CUT={low:'M8 50 L8 30 Q10 23 19 23 L34 25 Q46 27 56 33 L80 37 Q104 39 114 46 L116 50 Z',mid:'M8 50 L8 17 Q10 11 20 11 L36 13 Q44 19 54 31 L80 36 Q104 39 114 46 L116 50 Z',high:'M8 50 L8 5 Q10 1 20 1 L38 3 Q44 13 52 29 L80 36 Q104 39 114 46 L116 50 Z'};
+const LACE={low:[[40,27],[46,30],[52,33]],mid:[[38,16],[43,21],[48,26],[52,30]],high:[[39,6],[42,12],[45,18],[48,23],[51,28]]};
+const okc=c=>/^#[0-9a-fA-F]{3,8}$/.test(c||'')?c:null;
+function shoeSVG(r){const cut=CUT[r.cut]?r.cut:'low',c=(r.col||[]).map(okc),u=c[0]||'#8a9480',a=c[1]||'#c8f26a',so=c[2]||'#f2f2f2';
+ return `<svg viewBox="0 0 122 68" aria-hidden="true"><ellipse cx="62" cy="64" rx="54" ry="3.2" fill="rgba(0,0,0,.28)"/><path d="${CUT[cut]}" fill="${u}" stroke="rgba(0,0,0,.35)" stroke-width=".8"/><path d="M26 47 Q58 30 98 41 L99 45 Q60 36 30 50 Z" fill="${a}"/><path d="M80 37 Q104 39 114 46 L116 50 L96 50 Q94 42 80 41 Z" fill="${a}" opacity=".55"/><rect x="8" y="${cut==='high'?8:cut==='mid'?20:32}" width="6" height="16" rx="2" fill="${a}"/>${LACE[cut].map(([x,y])=>`<path d="M${x} ${y} l9 3" stroke="${so}" stroke-width="2" stroke-linecap="round"/>`).join('')}<path d="M5 50 L117 50 Q118 58 112 60 L12 60 Q5 59 5 54 Z" fill="${so}" stroke="rgba(0,0,0,.3)" stroke-width=".8"/><path d="M8 56 L114 56" stroke="rgba(0,0,0,.18)" stroke-width="1"/></svg>`}
+const imgOf=id=>{const m=MINE['img_'+id];if(m&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(m.data||''))return m.data;if(m&&/^[A-Za-z0-9_-]+$/.test(m.asset||''))return '/_blob/'+m.asset;const r=byId(id);if(r&&/^shoes\/[a-z0-9-]+\.jpg$/.test(r.img||''))return r.img;if(r&&/^[A-Za-z0-9_-]{6,}$/.test(r.imgAsset||''))return '/_blob/'+r.imgAsset;return null};
+const ownPhoto=id=>!!MINE['img_'+id];
+const shoe=(r,xl)=>{const u=imgOf(r.id);return `<div class="shoe${xl?' xl':''}">${u?`<img src="${esc(u)}" alt="${esc(r.name)}" loading="lazy">`:shoeSVG(r)}</div>`};
+let ASSETS=null;
+function shrink(file){return new Promise((ok,no)=>{const i=new Image(),u=URL.createObjectURL(file);i.onload=()=>{const w=Math.min(600,i.width),h=Math.round(i.height*w/i.width),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#e9e9e9';x.fillRect(0,0,w,h);x.drawImage(i,0,0,w,h);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.78))};i.onerror=no;i.src=u})}
+async function upPhoto(id,file){if(!file)return;try{ASSETS=ASSETS||await window.claude?.use?.('assets');if(!ASSETS){const data=await shrink(file);await put('img_'+id,{data});toast('Foto gespeichert');detail(id);return}toast('Lade Foto hoch …');const a=await ASSETS.upload(file);await put('img_'+id,{asset:a.id});toast('Foto gespeichert');detail(id)}catch(e){toast((e&&e.message)||'Upload fehlgeschlagen')}}
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2200)}
+
+/* ---- Speichern ---- */
+function lsSave(){try{localStorage.setItem('sneakcheck',JSON.stringify({MINE,SET}))}catch(e){}}
+function lsLoad(){try{const o=JSON.parse(localStorage.getItem('sneakcheck')||'null');if(o){MINE=o.MINE||{};SET=Object.assign(SET,o.SET||{})}}catch(e){}}
+async function put(key,val){if(val==null)delete MINE[key];else MINE[key]=val;lsSave();render();
+ if(db&&uid){try{const ref=db.doc('data/users/'+uid+'/'+key);if(val==null)await ref.delete();else await ref.set(val)}catch(e){toast('Cloud-Speichern fehlgeschlagen – lokal gesichert')}}}
+async function saveSet(){lsSave();render();if(db&&uid){try{await db.doc('data/users/'+uid+'/settings').set(SET)}catch(e){}}}
+
+/* ---- Releases ---- */
+function filtered(){const now=new Date(),lim=new Date(now.getTime()+42*864e5);
+ return allRel().filter(r=>{const d=dObj(r);
+  if(FR==='lohnt'&&r.rec==='nein')return false;if(FR==='ja'&&r.rec!=='ja')return false;
+  if(FT==='bald'&&d&&d>lim)return false;if(FT==='bald'&&!d)return false;
+  if(d&&d<new Date(now.getFullYear(),now.getMonth(),now.getDate()-1))return false;
+  if(Q){const s=(r.name+' '+r.nick+' '+r.sku+' '+r.brand).toLowerCase();if(!s.includes(Q))return false}
+  return true}).sort((a,b)=>(dObj(a)||9e15)-(dObj(b)||9e15))}
+function rowHTML(r){const p=prof(r);return `<tr data-id="${esc(r.id)}">
+ <td class="dt"><b>${dTxt(r)}</b><span>${r.time?esc(r.time)+' Uhr':'Uhrzeit offen'}${r.ok===false?' · unbestätigt':''}</span></td>
+ <td class="nm">${shoe(r)}<div><b>${esc(r.name)}${r.nick?' <span class="acc">„'+esc(r.nick)+'“</span>':''}</b><small>${esc(r.sku)} · ${esc(r.stock)}</small></div></td>
+ <td class="n"><b>${eur(r.eur)}</b></td>
+ <td class="n">${eur(r.lo)} – ${eur(r.hi)}</td>
+ <td class="n"><b class="${p>=0?'pos':'neg'}">${sgn(p)}</b></td>
+ <td>${amp(r)}</td>
+ <td><div class="heat"><div class="bar"><i style="width:${Math.max(0,Math.min(100,+r.heat||0))}%"></i></div><b>${esc(r.heat)}</b></div></td>
+ <td class="n"><button class="star ${isWatch(r.id)?'on':''}" data-star="${esc(r.id)}" aria-label="Merken">${isWatch(r.id)?'★':'☆'}</button></td></tr>`}
+function tileHTML(r){const p=prof(r),u=imgOf(r.id);return `<div class="tile" data-id="${esc(r.id)}"><div class="pic">${u?`<img src="${esc(u)}" alt="${esc(r.name)}" loading="lazy">`:shoeSVG(r)}${amp(r)}<button class="star ${isWatch(r.id)?'on':''}" data-star="${esc(r.id)}" aria-label="Merken">${isWatch(r.id)?'★':'☆'}</button><span class="pr">${eur(r.eur)}</span></div>
+ <div class="tx"><b>${esc(r.name)}${r.nick?' <span class="acc">„'+esc(r.nick)+'“</span>':''}</b><small>${dTxt(r)}${r.time?' – '+esc(r.time)+' Uhr':''}</small><div class="g"><span class="muted">Gewinn/Paar</span><b class="${p>=0?'pos':'neg'}">${sgn(p)}</b></div></div></div>`}
+function renderReleases(){const list=filtered(),VW=SET.view||(innerWidth<700?'kacheln':'liste');
+ document.querySelectorAll('#f-view button').forEach(b=>b.classList.toggle('on',b.dataset.w===VW));
+ $('#grid').hidden=VW!=='kacheln';$('#tablewrap').hidden=VW==='kacheln';
+ $('#grid').innerHTML=VW==='kacheln'?list.map(tileHTML).join(''):'';$('#tb').innerHTML=VW==='liste'?list.map(rowHTML).join(''):'';$('#tb-empty').hidden=list.length>0||VW==='kacheln';
+ const fut=allRel().filter(r=>{const d=dObj(r);return !d||d>new Date()});
+ const ja=fut.filter(r=>r.rec==='ja'),next=ja.filter(dObj).sort((a,b)=>dObj(a)-dObj(b))[0];
+ const avg=ja.length?ja.reduce((s,r)=>s+prof(r),0)/ja.length:0;
+ $('#kpis').innerHTML=(next?`<div class="kpi big" data-open="${esc(next.id)}"><div style="display:flex;gap:14px;align-items:center">${shoe(next)}<div><div class="l">Nächster Ja-Drop</div><div class="v">${esc(next.name)}${next.nick?' „'+esc(next.nick)+'“':''}</div><div class="cd">${dTxt(next)}${next.time?' · '+esc(next.time)+' Uhr':''} · ${cd(next)}</div></div></div></div>`:'')+
+ `<div class="kpi"><div class="l">Ja-Empfehlungen</div><div class="v">${ja.length}</div><div class="s">von ${fut.length} Releases</div></div>`+
+ `<div class="kpi"><div class="l">Ø Gewinn je Ja-Paar</div><div class="v pos">${sgn(avg)}</div><div class="s">nach ${SET.fee} % + ${SET.ship} € Versand</div></div>`+
+ `<div class="kpi"><div class="l">Bestes Verhältnis</div><div class="v">${(()=>{const b=ja.slice().sort((a,b)=>prof(b)/b.eur-prof(a)/a.eur)[0];return b?Math.round(prof(b)/b.eur*100)+' %':'–'})()}</div><div class="s">Rendite aufs eingesetzte Geld</div></div>`;
+ $('#feelbl').textContent=SET.fee+' % · '+SET.ship+' €';
+ $('#n-rel').textContent=fut.filter(r=>r.rec!=='nein').length;}
+
+/* ---- Merkliste ---- */
+function renderWatch(){const ids=Object.keys(MINE).filter(k=>k.startsWith('w_')).map(k=>k.slice(2));const list=ids.map(byId).filter(Boolean).sort((a,b)=>(dObj(a)||9e15)-(dObj(b)||9e15));
+ $('#n-watch').textContent=list.length||'';
+ $('#watchlist').innerHTML=list.length?`<div class="card" style="padding:6px 14px"><table class="stack"><thead><tr><th>Datum / Uhrzeit</th><th>Sneaker</th><th>Countdown</th><th class="n">Gewinn/Paar</th><th>Empfehlung</th><th></th></tr></thead><tbody>${list.map(r=>`<tr data-id="${esc(r.id)}"><td class="dt"><b>${dTxt(r)}</b><span>${r.time?esc(r.time)+' Uhr':'Uhrzeit offen'}</span></td><td class="nm">${shoe(r)}<div><b>${esc(r.name)}${r.nick?' <span class="acc">„'+esc(r.nick)+'“</span>':''}</b><small>${esc(r.where)}</small></div></td><td><b>${cd(r)}</b></td><td class="n"><b class="${prof(r)>=0?'pos':'neg'}">${sgn(prof(r))}</b></td><td>${amp(r)}</td><td class="n"><button class="star on" data-star="${esc(r.id)}" aria-label="Entfernen">★</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="card empty">Noch nichts gemerkt. Tippe in der Release-Liste auf ☆.</div>'}
+
+/* ---- Raffles ---- */
+const SHOPS=[['SNKRS (Nike App)','https://www.nike.com/de/launch'],['END. Launches','https://launches.endclothing.com'],['BSTN','https://www.bstn.com'],['Sneakersnstuff','https://www.sneakersnstuff.com'],['Solebox','https://www.solebox.com'],['Overkill','https://www.overkillshop.com'],['43einhalb','https://www.43einhalb.com'],['Kickz','https://www.kickz.com'],['Foot District','https://footdistrict.com'],['Naked Copenhagen','https://www.nakedcph.com'],['SVD','https://www.sivasdescalzo.com']];
+const NIKE=/^(Nike|Nike SB|Jordan)$/;
+function rafOf(r){const own=(r.raffles||[]).filter(x=>x&&x.shop);if(r.noShops||!NIKE.test(r.brand||''))return own;const have=new Set(own.map(x=>x.shop));return own.concat((r.rec==='ja'?SHOPS:SHOPS.slice(0,1)).filter(([n])=>!have.has(n)).map(([shop,url])=>({shop,url,status:'pruefen'})))}
+const stTxt={offen:'Offen',pruefen:'Prüfen',bald:'Bald',zu:'Geschlossen'};
+const rkey=(id,shop)=>'e_'+id+'__'+shop.replace(/[^A-Za-z0-9]/g,'').slice(0,30);
+function renderRaffles(){const now=new Date();const list=allRel().filter(r=>r.rec!=='nein'&&(!dObj(r)||dObj(r)>now)).sort((a,b)=>(dObj(a)||9e15)-(dObj(b)||9e15));
+ let tot=0,done=0,open=0;
+ $('#raflist').innerHTML=list.map(r=>{const rs=rafOf(r);if(!rs.length)return '';return `<div class="card rfc">${shoe(r)}<div><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><h3>${esc(r.name)}${r.nick?' <span class="pos">„'+esc(r.nick)+'“</span>':''}</h3>${amp(r)}</div><div class="muted" style="font-size:13px">Drop: ${dTxt(r)}${r.time?' · '+esc(r.time)+' Uhr':''} · ${cd(r)}</div>
+ <div class="rfl">${rs.map(x=>{const k=rkey(r.id,x.shop),on=!!MINE[k];tot++;if(on)done++;if(x.status==='offen'&&!on)open++;const u=/^https:\/\//.test(x.url||'')?x.url:'';return `<div class="rfi"><button class="chk ${on?'on':''}" data-entry="${esc(k)}" aria-label="Eingetragen">${on?'✓':''}</button>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(x.shop)} ↗</a>`:`<b>${esc(x.shop)}</b>`}<span class="amp sp s-${esc(x.status||'pruefen')}">${stTxt[x.status]||'Prüfen'}${x.ends?' · bis '+esc(x.ends):''}</span>${x.note?`<small>${esc(x.note)}</small>`:''}</div>`}).join('')}</div></div></div>`}).join('')||'<div class="card empty">Gerade keine Raffles für lohnende Drops.</div>';
+ $('#rkpis').innerHTML=`<div class="kpi"><div class="l">Bestätigt offen</div><div class="v pos">${open}</div><div class="s">noch nicht eingetragen</div></div><div class="kpi"><div class="l">Eingetragen</div><div class="v">${done}</div><div class="s">von ${tot} Möglichkeiten</div></div>`;
+ $('#n-raf').textContent=open||''}
+
+/* ---- Bestand ---- */
+function renderOwn(){const ps=Object.entries(MINE).filter(([k])=>k.startsWith('p_')).map(([k,v])=>Object.assign({key:k},v));
+ $('#n-own').textContent=ps.filter(p=>!p.sold).length||'';
+ const open=ps.filter(p=>!p.sold),sold=ps.filter(p=>p.sold),yr=new Date().getFullYear();
+ const inv=open.reduce((s,p)=>s+(+p.buy||0),0),val=open.reduce((s,p)=>s+(+p.est||0),0);
+ const real=sold.reduce((s,p)=>s+((+p.sold||0)-(+p.fees||0)-(+p.buy||0)),0);
+ const ys=sold.filter(p=>(p.soldAt||'').startsWith(String(yr))),yc=ys.length,yu=ys.reduce((s,p)=>s+(+p.sold||0),0);
+ $('#okpis').innerHTML=`<div class="kpi big"><div class="l">Realisierter Gewinn</div><div class="v ${real>=0?'pos':'neg'}">${sgn(real)}</div><div class="s">${sold.length} verkaufte Paare</div></div>
+ <div class="kpi"><div class="l">Im Lager investiert</div><div class="v">${eur(inv)}</div><div class="s">${open.length} offene Paare</div></div>
+ <div class="kpi"><div class="l">Erwarteter Wert (netto)</div><div class="v">${eur(val*(1-SET.fee/100)-open.length*SET.ship)}</div><div class="s">nach Gebühren</div></div>
+ <div class="kpi"><div class="l">Offener Gewinn</div><div class="v ${val*(1-SET.fee/100)-open.length*SET.ship-inv>=0?'pos':'neg'}">${sgn(val*(1-SET.fee/100)-open.length*SET.ship-inv)}</div><div class="s">wenn alles zur Prognose verkauft</div></div>`;
+ $('#ownlist').innerHTML=ps.length?ps.sort((a,b)=>(a.sold?1:0)-(b.sold?1:0)).map(p=>{const g=p.sold?(+p.sold-(+p.fees||0)-(+p.buy||0)):((+p.est||0)*(1-SET.fee/100)-SET.ship-(+p.buy||0));const rr=p.rid&&byId(p.rid);return `<div class="card">${rr?shoe(rr,true).replace('class="shoe xl"','class="shoe xl" style="height:150px"'):''}<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><h3>${esc(p.name)}</h3><span class="st ${p.sold?'st-s':'st-o'}">${p.sold?'Verkauft':'Auf Lager'}</span></div><div class="muted" style="font-size:13px">Größe ${esc(p.size||'–')} · gekauft ${esc(p.date||'–')}${p.sold?' · verkauft '+esc(p.soldAt||''):''}</div>
+ <div class="mini"><div>Kauf<b>${eur(p.buy)}</b></div><div>${p.sold?'Verkauf':'Prognose'}<b>${eur(p.sold||p.est)}</b></div><div>${p.sold?'Gewinn':'erw. Gewinn'}<b class="${g>=0?'pos':'neg'}">${sgn(g)}</b></div></div>
+ <div class="actions">${p.sold?'':`<button class="btn sm pri" data-sell="${esc(p.key)}">Verkauft eintragen</button>`}<button class="btn sm" data-editp="${esc(p.key)}">Bearbeiten</button><button class="btn sm danger" data-delp="${esc(p.key)}">Löschen</button></div></div>`}).join(''):'<div class="card empty">Noch keine Paare. Öffne einen Release und tippe auf „Gekauft“, oder trag ein Paar direkt ein.</div>';
+ const pc=Math.min(100,yc/30*100),pu=Math.min(100,yu/2000*100);
+ $('#dac7').innerHTML=`<h3>DAC7-Zähler ${yr}</h3><p class="muted" style="margin:6px 0 10px;font-size:14px">Ab 30 Verkäufen oder 2.000 € Umsatz pro Plattform und Jahr meldet die Plattform deine Daten ans Finanzamt. Hier zählen alle Plattformen zusammen.</p>
+ <div class="row"><span>Verkäufe</span><b>${yc} / 30</b></div><div class="prog ${pc>=80?'w':''}"><i style="width:${pc}%"></i></div>
+ <div class="row" style="margin-top:6px"><span>Umsatz</span><b>${eur(yu)} / 2.000 €</b></div><div class="prog ${pu>=80?'w':''}"><i style="width:${pu}%"></i></div>`}
+
+/* ---- Rechner ---- */
+function renderCalc(){const v=id=>parseFloat($(id).value)||0;const buy=v('#c-buy'),sell=v('#c-sell'),fee=v('#c-fee'),ship=v('#c-ship'),ins=v('#c-inship'),q=Math.max(1,v('#c-qty'));
+ const fees=sell*fee/100,n=sell-fees-ship-buy-ins,roi=buy?n/(buy+ins)*100:0,be=(buy+ins+ship)/(1-fee/100);
+ const rec=n>=40&&roi>=15?'ja':n>=10?'vielleicht':'nein';
+ $('#c-out').innerHTML=`<div class="l muted" style="font-size:13px">Gewinn pro Paar</div><div class="bigp ${n>=0?'pos':'neg'}">${sgn(n)}</div><div>${amp({rec})} <span class="muted" style="font-size:13px">Rendite ${Math.round(roi)} %</span></div>
+ <div style="margin-top:12px"><div class="row"><span>Verkaufspreis</span><b>${eur(sell)}</b></div><div class="row"><span>− Gebühren (${fee} %)</span><b>${eur(fees)}</b></div><div class="row"><span>− Versand</span><b>${eur(ship+ins)}</b></div><div class="row"><span>− Kaufpreis</span><b>${eur(buy)}</b></div>
+ <div class="row"><span>Break-even-Verkaufspreis</span><b>${eur(be)}</b></div><div class="row"><span>Gewinn bei ${q} Paar${q>1?'en':''}</span><b class="${n>=0?'pos':'neg'}">${sgn(n*q)}</b></div></div>
+ <p class="muted" style="font-size:12.5px;margin:10px 0 0">Faustregel hier: „Ja“ ab 40 € und 15 % Rendite, „Vielleicht“ ab 10 €.</p>`}
+function fillPick(){$('#c-pick').innerHTML='<option value="">– eigener Wert –</option>'+allRel().filter(r=>{const d=dObj(r);return !d||d>new Date()}).map(r=>`<option value="${esc(r.id)}">${esc(r.name)}${r.nick?' „'+esc(r.nick)+'“':''}</option>`).join('')}
+
+/* ---- Dialoge ---- */
+function openDlg(html){$('#dlg').innerHTML=html;$('#ov').hidden=false;const f=$('#dlg').querySelector('input,button');f&&f.focus()}
+function closeDlg(){$('#ov').hidden=true}
+function detail(id){const r=byId(id);if(!r)return;const p=prof(r);
+ openDlg(`<div style="display:flex;justify-content:space-between;gap:10px;align-items:center">${amp(r)}<span class="muted" style="font-size:13px">Hype ${esc(r.heat)}/100</span></div>
+ ${shoe(r,true)}<div class="ph"><a class="btn sm pri" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(r.name+' '+(r.nick||'')+' '+(r.sku&&r.sku.length>3?r.sku:''))}" target="_blank" rel="noopener">Echte Bilder ansehen ↗</a><label class="btn sm">${ownPhoto(r.id)?'Foto ändern':'📷 Eigenes Foto'}<input type="file" accept="image/*" data-photo="${esc(r.id)}"></label>${ownPhoto(r.id)?`<button class="btn sm" data-rmphoto="${esc(r.id)}">Zeichnung statt Foto</button>`:''}</div>
+ <h2>${esc(r.name)}${r.nick?' <em class="serif">„'+esc(r.nick)+'“</em>':''}</h2><div class="sub">${esc(r.sku)} · ${dTxt(r)}${r.time?' · '+esc(r.time)+' Uhr':''} · ${cd(r)}${r.ok===false?' · Termin unbestätigt':''}</div>
+ <div class="mini" style="margin-top:14px"><div>Retail<b>${eur(r.eur)}</b></div><div>Resell<b>${eur(r.lo)}–${eur(r.hi)}</b></div><div>Gewinn/Paar<b class="${p>=0?'pos':'neg'}">${sgn(p)}</b></div></div>
+ <div class="sec"><h3>Warum</h3><p>${esc(r.why)}</p></div><div class="sec"><h3>Risiko</h3><p>${esc(r.risk)}</p></div><div class="sec"><h3>Tipp</h3><p>${esc(r.tip)}</p></div><div class="sec"><h3>Wo</h3><p>${esc(r.where)} · ${esc(r.stock)}</p></div>
+ ${rafOf(r).length?`<div class="sec"><h3>Raffles</h3><p>${rafOf(r).filter(x=>x.status==='offen').map(x=>esc(x.shop)).join(', ')||'Noch keine bestätigt offen'} · <a href="#raffles" data-close>alle ${rafOf(r).length} Anlaufstellen ansehen</a></p></div>`:''}
+ ${(r.src||[]).length?`<div class="sec src"><h3>Quellen</h3>${r.src.filter(u=>/^https:\/\//.test(u)).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https:\/\/(www\.)?/,'').slice(0,60))}</a>`).join('')}</div>`:''}
+ <div class="actions"><button class="btn sm" data-star="${esc(r.id)}">${isWatch(r.id)?'★ Gemerkt':'☆ Merken'}</button>${r.date?`<button class="btn sm" data-ics="${esc(r.id)}">🔔 Erinnerung</button>`:''}<button class="btn sm" data-calc="${esc(r.id)}">Rechnen</button>${r.mine?`<button class="btn sm danger" data-delrel="${esc(r.id)}">Löschen</button>`:''}<button class="btn sm pri" data-buy="${esc(r.id)}">Gekauft</button></div>`)}
+function field(id,label,val,type='text',unit=''){return `<label class="f">${label}<span class="inp"><input id="${id}" type="${type}" ${type==='number'?'inputmode="decimal"':''} value="${esc(val??'')}">${unit?'<span class="u">'+unit+'</span>':''}</span></label>`}
+function pairForm(p,key){openDlg(`<h2>${key?'Paar bearbeiten':'Paar eintragen'}</h2><div class="form" style="margin-top:14px">
+ <div class="full">${field('p-name','Sneaker',p.name)}</div>${field('p-size','Größe',p.size)}${field('p-date','Kaufdatum',p.date,'date')}
+ ${field('p-buy','Kaufpreis',p.buy,'number','€')}${field('p-est','Erwarteter Verkauf',p.est,'number','€')}
+ ${p.sold!=null||key?field('p-sold','Verkauft für (leer = Lager)',p.sold,'number','€')+field('p-fees','Gebühren + Versand',p.fees,'number','€')+field('p-soldat','Verkaufsdatum',p.soldAt,'date'):''}
+ </div><div class="actions"><button class="btn" data-close>Abbrechen</button><button class="btn pri" id="p-save">Speichern</button></div>`);
+ $('#p-save').onclick=()=>{const g=i=>{const e=$(i);return e?e.value.trim():''};const name=g('#p-name');if(!name){toast('Name fehlt');return}
+  const v={name,size:g('#p-size'),date:g('#p-date'),buy:+g('#p-buy')||0,est:+g('#p-est')||0,rid:p.rid||''};
+  const s=g('#p-sold');if(s){v.sold=+s;v.fees=+g('#p-fees')||0;v.soldAt=g('#p-soldat')||new Date().toLocaleDateString('sv')}
+  put(key||('p_'+Date.now().toString(36)),v);closeDlg();toast('Gespeichert')}}
+function sellForm(key){const p=MINE[key];openDlg(`<h2>Verkauft: ${esc(p.name)}</h2><div class="form" style="margin-top:14px">${field('s-p','Verkaufspreis',Math.round(p.est||0),'number','€')}${field('s-f','Gebühren + Versand',Math.round((p.est||0)*SET.fee/100+SET.ship),'number','€')}${field('s-d','Datum',new Date().toLocaleDateString('sv'),'date')}</div><div class="actions"><button class="btn" data-close>Abbrechen</button><button class="btn pri" id="s-save">Speichern</button></div>`);
+ $('#s-save').onclick=()=>{put(key,Object.assign({},p,{sold:+$('#s-p').value||0,fees:+$('#s-f').value||0,soldAt:$('#s-d').value}));closeDlg();toast('Verkauf eingetragen')}}
+function relForm(){openDlg(`<h2>Release eintragen</h2><p class="sub">Für Drops, die noch nicht in der Liste stehen.</p><div class="form" style="margin-top:14px">
+ <div class="full">${field('r-name','Modell','')}</div>${field('r-nick','Farbe / Spitzname','')}${field('r-sku','SKU','')}
+ ${field('r-date','Datum','','date')}${field('r-time','Uhrzeit','','time')}${field('r-eur','Retail','','number','€')}${field('r-where','Wo','')}
+ ${field('r-lo','Resell von','','number','€')}${field('r-hi','Resell bis','','number','€')}
+ <label class="f full">Empfehlung<span class="inp"><select id="r-rec"><option value="auto">Automatisch aus Gewinn</option><option value="ja">Ja</option><option value="vielleicht">Vielleicht</option><option value="nein">Nein</option></select></span></label></div>
+ <div class="actions"><button class="btn" data-close>Abbrechen</button><button class="btn pri" id="r-save">Speichern</button></div>`);
+ $('#r-save').onclick=()=>{const g=i=>$(i).value.trim();if(!g('#r-name')){toast('Modell fehlt');return}
+  const r={id:'u'+Date.now().toString(36),mine:true,name:g('#r-name'),nick:g('#r-nick'),brand:'',sku:g('#r-sku')||'–',date:g('#r-date')||null,dlabel:'offen',time:g('#r-time'),usd:null,eur:+g('#r-eur')||0,lo:+g('#r-lo')||0,hi:+g('#r-hi')||+g('#r-lo')||0,heat:50,stock:'Eigener Eintrag',where:g('#r-where')||'–',why:'Von dir eingetragen.',risk:'–',tip:'–',ok:true,src:[]};
+  const sel=g('#r-rec'),p=prof(r),roi=r.eur?p/r.eur:0;r.rec=sel!=='auto'?sel:(p>=40&&roi>=.15?'ja':p>=10?'vielleicht':'nein');
+  put('r_'+r.id,{kind:'rel',r});closeDlg();toast('Release hinzugefügt')}}
+function feeForm(){openDlg(`<h2>Deine Gebühren</h2><p class="sub">Trag ein, was deine Plattform (StockX, Alias, Vinted …) bei dir insgesamt abzieht – Verkaufs- plus Zahlungsgebühr. Gilt für alle Gewinnzahlen.</p><div class="form" style="margin-top:14px">${field('g-fee','Gebühren gesamt',SET.fee,'number','%')}${field('g-ship','Versand pro Paar',SET.ship,'number','€')}</div><div class="actions"><button class="btn" data-close>Abbrechen</button><button class="btn pri" id="g-save">Speichern</button></div>`);
+ $('#g-save').onclick=()=>{SET.fee=+$('#g-fee').value||0;SET.ship=+$('#g-ship').value||0;saveSet();closeDlg();toast('Gebühren gespeichert')}}
+
+/* ---- Kalender ---- */
+function vev(r){const d=dObj(r);if(!d)return '';const p=n=>String(n).padStart(2,'0');const f=x=>x.getUTCFullYear()+p(x.getUTCMonth()+1)+p(x.getUTCDate())+'T'+p(x.getUTCHours())+p(x.getUTCMinutes())+'00Z';
+ const s=new Date(d.getTime()-15*6e4),e=new Date(d.getTime()+30*6e4),nm=(r.name+(r.nick?' '+r.nick:'')).replace(/[\r\n,;]/g,' ');
+ const rf=rafOf(r).filter(x=>x.status==='offen').map(x=>x.shop).join(' / ');
+ return ['BEGIN:VEVENT','UID:'+r.id+'@sneakcheck','DTSTAMP:'+f(new Date()),'DTSTART:'+f(s),'DTEND:'+f(e),'SUMMARY:Drop: '+nm,'DESCRIPTION:'+((r.where||'')+' – Empfehlung: '+(recTxt[r.rec]||'')+' – Retail '+eur(r.eur)+(rf?' – Raffle: '+rf:'')).replace(/[\r\n]/g,' ').replace(/[,;]/g,'\\$&'),
+ 'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Morgen droppt '+nm,'END:VALARM','BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:In 30 Min droppt '+nm,'END:VALARM','END:VEVENT'].join('\r\n')}
+async function saveIcs(list,fname){const ev=list.map(vev).filter(Boolean);if(!ev.length){toast('Keine Drops mit Datum');return}
+ const txt=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sneakcheck//DE','CALSCALE:GREGORIAN',...ev,'END:VCALENDAR'].join('\r\n');
+ try{const dl=await window.claude?.use?.('downloads');if(dl){await dl.save({filename:fname,data:new Blob([txt],{type:'text/calendar'})});toast('Datei öffnen → zum Kalender hinzufügen');return}}catch(e){toast('Download abgebrochen');return}
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}));a.download=fname;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('Datei öffnen → zum Kalender hinzufügen')}catch(e){toast('Download nicht möglich')}}
+function ics(id){const r=byId(id);if(r)saveIcs([r],'drop-'+r.id+'.ics')}
+function icsAll(){const now=new Date();saveIcs(allRel().filter(r=>(r.rec==='ja'||isWatch(r.id))&&dObj(r)&&dObj(r)>now),'sneakcheck-drops.ics')}
+
+/* ---- Desktop-App ---- */
+(async()=>{try{const dk=await window.claude?.use?.('desktop');if(!dk||!dk.install)return;const st=await dk.install.state();const b=$('#b-desk');
+ if(st==='available'){b.hidden=false;b.textContent='💻 Als Desktop-App installieren';b.onclick=async()=>{try{await dk.install.request()}catch(e){toast('Installation abgebrochen')}}}
+ else if(st==='installed'&&dk.install.open){b.hidden=false;b.textContent='💻 Desktop-App öffnen';b.onclick=()=>dk.install.open()}}catch(e){}})();
+
+/* ---- Routing & Events ---- */
+const VIEWS=['releases','merkliste','raffles','bestand','rechner','tipps'];
+function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='releases';VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);document.querySelectorAll('.side a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));$('#side').classList.remove('open');$('#scrim').hidden=true;window.scrollTo(0,0)}
+function render(){renderReleases();renderWatch();renderRaffles();renderOwn();renderCalc()}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-entry],[data-star],[data-buy],[data-ics],[data-calc],[data-sell],[data-editp],[data-delp],[data-delrel],[data-close],[data-open],tr[data-id],.tile[data-id]');if(!t)return;const d=t.dataset;
+ if(d.entry){put(d.entry,MINE[d.entry]?null:{at:Date.now()});return}
+ if(d.star!=null){e.stopPropagation();const k='w_'+d.star;put(k,MINE[k]?null:{at:Date.now()});toast(MINE[k]?'Gemerkt':'Entfernt');if(!$('#ov').hidden)detail(d.star);return}
+ if(d.buy){const r=byId(d.buy);pairForm({name:r.name+(r.nick?' „'+r.nick+'“':''),buy:r.eur,est:Math.round(mid(r)),date:new Date().toLocaleDateString('sv'),rid:r.id});return}
+ if(d.ics){ics(d.ics);return}
+ if(d.calc){const r=byId(d.calc);closeDlg();location.hash='rechner';$('#c-pick').value=r.id;$('#c-buy').value=r.eur;$('#c-sell').value=Math.round(mid(r));renderCalc();return}
+ if(d.sell){sellForm(d.sell);return}
+ if(d.editp){pairForm(MINE[d.editp],d.editp);return}
+ if(d.delp){put(d.delp,null);toast('Gelöscht');return}
+ if(d.delrel){put('r_'+d.delrel,null);put('w_'+d.delrel,null);closeDlg();return}
+ if(d.close!=null){closeDlg();return}
+ if(d.open){detail(d.open);return}
+ if(d.id)detail(d.id)});
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeDlg();const rm=e.target.closest('[data-rmphoto]');if(rm){put('img_'+rm.dataset.rmphoto,null);detail(rm.dataset.rmphoto)}});
+$('#ov').addEventListener('change',e=>{const i=e.target.closest('[data-photo]');if(i)upPhoto(i.dataset.photo,i.files[0])});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDlg()});
+$('#f-rec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;FR=b.dataset.r;$('#f-rec').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderReleases()});
+$('#f-time').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;FT=b.dataset.t;$('#f-time').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderReleases()});
+$('#f-view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SET.view=b.dataset.w;saveSet()});
+$('#q').addEventListener('input',e=>{Q=e.target.value.trim().toLowerCase();renderReleases()});
+$('#b-add').onclick=relForm;$('#b-icsall').onclick=icsAll;$('#b-fees').onclick=feeForm;$('#b-addpair').onclick=()=>pairForm({date:new Date().toLocaleDateString('sv')});
+['#c-buy','#c-sell','#c-fee','#c-ship','#c-inship','#c-qty'].forEach(i=>$(i).addEventListener('input',renderCalc));
+$('#c-fee').addEventListener('change',()=>{SET.fee=+$('#c-fee').value||0;saveSet()});$('#c-ship').addEventListener('change',()=>{SET.ship=+$('#c-ship').value||0;saveSet()});
+$('#c-pick').addEventListener('change',e=>{const r=byId(e.target.value);if(r){$('#c-buy').value=r.eur;$('#c-sell').value=Math.round(mid(r))}renderCalc()});
+$('#menubtn').onclick=()=>{$('#side').classList.add('open');$('#scrim').hidden=false};$('#scrim').onclick=()=>{$('#side').classList.remove('open');$('#scrim').hidden=true};
+window.addEventListener('hashchange',route);
+
+/* ---- Start ---- */
+try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+lsLoad();
+fetch('releases.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.releases)&&j.releases.length){REL=j.releases;if(j.stand)$('#stand').textContent=j.stand;fillPick();render()}}).catch(()=>{});
+$('#c-fee').value=SET.fee;$('#c-ship').value=SET.ship;fillPick();route();render();
+setInterval(()=>{renderReleases();if(!$('#v-merkliste').hidden)renderWatch()},60000);
+
+(async()=>{try{
+ const use=window.claude&&window.claude.use;if(!use)return;
+ const [d,u]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);if(!d||!u)return;
+ uid=await u.id();if(!uid)return;db=d;
+ const timer=setTimeout(()=>{$('#synctxt').textContent='Lokal gespeichert'},10000);
+ db.collection('releases').onSnapshot(s=>{clearTimeout(timer);if(s.docs.length){REL=s.docs.map(x=>Object.assign({id:x.id},x.data()));const st=REL.find(r=>r.id==='_meta');if(st){$('#stand').textContent=st.stand||'';REL=REL.filter(r=>r.id!=='_meta')}fillPick();render()}},()=>{});
+ let first=true;
+ db.collection('data/users/'+uid).onSnapshot(s=>{if(s.metadata&&s.metadata.fromCache&&!s.docs.length)return;const m={};s.docs.forEach(x=>{if(x.id==='settings')Object.assign(SET,x.data());else m[x.id]=x.data()});
+  if(first&&!s.docs.length&&Object.keys(MINE).length){first=false;Object.entries(MINE).forEach(([k,v])=>db.doc('data/users/'+uid+'/'+k).set(v).catch(()=>{}));return}
+  first=false;MINE=m;lsSave();$('#c-fee').value=SET.fee;$('#c-ship').value=SET.ship;fillPick();render();
+  $('#syncdot').classList.remove('off');$('#synctxt').textContent='Mit deinem Konto synchron'},()=>{});
+}catch(e){}})();
+}
+</script>
+</body>
+</html>

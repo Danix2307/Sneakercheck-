@@ -1,0 +1,602 @@
+{
+ "stand": "14.12.2026",
+ "releases": [
+  {
+   "id": "pink-thunder",
+   "name": "Air Jordan 4 Retro (W)",
+   "nick": "Pink Thunder",
+   "brand": "Jordan",
+   "sku": "HV0823-001",
+   "date": "2026-12-19",
+   "time": "09:00",
+   "usd": 215,
+   "eur": 210,
+   "lo": 250,
+   "hi": 320,
+   "rec": "vielleicht",
+   "heat": 80,
+   "stock": "Women's · SNKRS + Jordan-Händler",
+   "where": "SNKRS, Jordan-Händler (Raffles)",
+   "why": "Erster Thunder-AJ4 in Women's-Größen, Holiday-Timing. Women's-Größen bis 15.5 (≈ Herren 14) ziehen viele Männer an – dort liegt die Marge.",
+   "risk": "Women's GR mit großer Stückzahl – mittlere Größen oft nur knapp über Retail.",
+   "tip": "Nur große Women's-Größen (ab W 10) kaufen und in den ersten 2 Wochen verkaufen.",
+   "ok": true,
+   "src": [
+    "https://sneakernews.com/2026/11/19/pink-thunder-jordan-4s/",
+    "https://stockx.com/air-jordan-4-retro-rust-pink-thunder-womens"
+   ],
+   "cut": "mid",
+   "col": [
+    "#1c1c1c",
+    "#e8a6a0",
+    "#f3d6d0"
+   ],
+   "img": "shoes/pink-thunder.jpg"
+  },
+  {
+   "id": "kyle-sb95",
+   "name": "Kyle Wilson x Nike SB Air Max 95",
+   "nick": "Varsity Maze",
+   "brand": "Nike SB",
+   "sku": "TBA",
+   "date": "2026-12-19",
+   "time": "09:00",
+   "usd": 190,
+   "eur": 200,
+   "lo": 200,
+   "hi": 260,
+   "rec": "nein",
+   "heat": 60,
+   "stock": "Skateshops ab 15.12., SNKRS 19.12.",
+   "where": "Skateshops (Raffles), SNKRS",
+   "why": "SB-Collab, Skateshop-Kontingente sind klein.",
+   "risk": "Mit 200 € EU-Preis bleibt nach Gebühren kaum etwas übrig; SB Air Max 95 läuft schwächer als SB Dunks.",
+   "tip": "Über Skateshop-Raffles versuchen, nicht über Reseller einkaufen.",
+   "ok": true,
+   "src": [
+    "https://www.dripunc.com/release-dates/"
+   ],
+   "cut": "low",
+   "col": [
+    "#8f969c",
+    "#2b2b2b",
+    "#f2f2f2"
+   ],
+   "img": "shoes/kyle-sb95.jpg"
+  },
+  {
+   "id": "aj8-knicks",
+   "name": "Air Jordan 8 Retro",
+   "nick": "Knicks",
+   "brand": "Jordan",
+   "sku": "–",
+   "date": "2026-12-24",
+   "time": "",
+   "usd": 215,
+   "eur": 215,
+   "lo": 170,
+   "hi": 215,
+   "rec": "nein",
+   "heat": 40,
+   "stock": "Breite Verfügbarkeit",
+   "where": "Foot Locker, Nike",
+   "why": "Teamfarben-Retro ohne Knappheit.",
+   "risk": "Landet vermutlich im Sale.",
+   "tip": "Nur zum Tragen kaufen.",
+   "ok": true,
+   "src": [
+    "https://www.dripunc.com/release-dates/"
+   ],
+   "cut": "mid",
+   "col": [
+    "#1d3f94",
+    "#f58426",
+    "#f4f4f4"
+   ]
+  },
+  {
+   "id": "kobe-coals",
+   "name": "Nike Kobe 6 Protro",
+   "nick": "Coals",
+   "brand": "Nike",
+   "sku": "IO6261-001",
+   "date": "2026-12-25",
+   "time": "09:00",
+   "usd": 190,
+   "eur": 190,
+   "lo": 210,
+   "hi": 260,
+   "rec": "vielleicht",
+   "heat": 70,
+   "stock": "General Release",
+   "where": "SNKRS, Foot Locker, Hibbett",
+   "why": "Kobe-Christmas-Release auf dem stärksten Kobe-Modell. Weihnachts-Kobes waren früher sichere Gewinner.",
+   "risk": "Als GR gibt es viel Ware – nach einem Restock kann der Preis unter Retail fallen.",
+   "tip": "Nur zum Retail mitnehmen und schnell verkaufen.",
+   "ok": true,
+   "src": [
+    "https://hypebeast.com/2026/12/nike-kobe-6-protro-coals-io6261-001-release-info",
+    "https://www.sneakerfiles.com/nike-kobe-6-protro-coals/"
+   ],
+   "cut": "low",
+   "col": [
+    "#161616",
+    "#3ddc5a",
+    "#7b3fe4"
+   ],
+   "img": "shoes/kobe-coals.jpg"
+  },
+  {
+   "id": "corteiz-black-widow",
+   "name": "Corteiz x Nike Shox R419",
+   "nick": "Black Widow",
+   "brand": "Nike",
+   "sku": "IQ9951-002",
+   "date": "2026-12-25",
+   "time": "17:19",
+   "usd": 190,
+   "eur": 215,
+   "lo": 280,
+   "hi": 360,
+   "rec": "ja",
+   "heat": 88,
+   "stock": "Corteiz-Webstore, Registrierung auf r419.com",
+   "where": "corteiz.com (vorher auf r419.com registrieren)",
+   "why": "Letzter Teil der Shox-Trilogie, dunkelste und meist gefragteste Farbe. Corteiz-Drops sind in Minuten weg; der Silver lag auf Marktplätzen schon über Retail.",
+   "risk": "Shox ist für Corteiz neu – weniger Hype als bei den Air Max 95. Versand und evtl. Zoll aus UK.",
+   "tip": "Pünktlich um 17:19 auf corteiz.com sein (Weihnachten!).",
+   "ok": true,
+   "src": [
+    "https://captaincreps.com/corteiz-has-plans-for-your-christmas-afternoon-the-black-widow-shox-r419/",
+    "https://thesolesupplier.co.uk/news/corteiz-x-nike-apparel-leak-hints-at-autumn-2026-takeover/"
+   ],
+   "cut": "low",
+   "col": [
+    "#151515",
+    "#c8102e",
+    "#c4c8cc"
+   ],
+   "raffles": [
+    {
+     "shop": "Corteiz – Registrierung r419.com",
+     "url": "https://r419.com",
+     "status": "offen",
+     "note": "Vor dem Drop am 25.12. um 17:19 registrieren"
+    }
+   ],
+   "noShops": true
+  },
+  {
+   "id": "bin23",
+   "name": "Air Jordan 4 Premio",
+   "nick": "BIN 23",
+   "brand": "Jordan",
+   "sku": "JA3588-200",
+   "date": "2026-12-26",
+   "time": "09:00",
+   "usd": 355,
+   "eur": 360,
+   "lo": 550,
+   "hi": 750,
+   "rec": "ja",
+   "heat": 87,
+   "stock": "Stark limitiert (Berichte: ca. 2.300 Paare)",
+   "where": "SNKRS, ausgewählte Jordan-Händler",
+   "why": "Premium-AJ4 mit Holz-Schuhspannern, nummeriert, ca. 2.300 Paare. Auf StockX wird er schon vor Release weit über Retail gehandelt.",
+   "risk": "Hoher Einsatz (355 $). Ist die Stückzahl größer als gemeldet, bleibt wenig Luft.",
+   "tip": "Jede Raffle mitnehmen – Gewinnchance klein, Marge pro Paar hoch.",
+   "ok": true,
+   "src": [
+    "https://sneakerbardetroit.com/air-jordan-4-bin-23/",
+    "https://www.complex.com/sneakers/a/victor-deng/bin-23-air-jordan-4-everything-you-need-to-know"
+   ],
+   "cut": "mid",
+   "col": [
+    "#6b4a32",
+    "#b3202a",
+    "#e9dcc4"
+   ]
+  },
+  {
+   "id": "cpfm-cave",
+   "name": "CPFM x Nike Flea 1",
+   "nick": "Cave Purple",
+   "brand": "Nike",
+   "sku": "–",
+   "date": "2026-12-31",
+   "time": "",
+   "usd": 180,
+   "eur": 180,
+   "lo": 170,
+   "hi": 230,
+   "rec": "nein",
+   "heat": 45,
+   "stock": "CPFM-Webstore, SNKRS",
+   "where": "CPFM, SNKRS",
+   "why": "CPFM-Name zieht, aber Flea 1 ohne Travis lief zuletzt eher schwach.",
+   "risk": "Nach Gebühren kaum Gewinn.",
+   "tip": "Nur bei sehr günstiger Größe.",
+   "ok": true,
+   "src": [
+    "https://www.sneakerfiles.com/release-dates/"
+   ],
+   "cut": "low",
+   "col": [
+    "#5b3f7a",
+    "#c9b8e0",
+    "#dedad6"
+   ]
+  },
+  {
+   "id": "superstar-doom",
+   "name": "adidas Superstar",
+   "nick": "Doctor Doom",
+   "brand": "adidas",
+   "sku": "LA8469",
+   "date": "2026-12-31",
+   "time": "",
+   "usd": null,
+   "eur": 120,
+   "lo": 100,
+   "hi": 140,
+   "rec": "nein",
+   "heat": 35,
+   "stock": "Marvel-Kollektion, breit",
+   "where": "adidas",
+   "why": "Marvel-Tie-in, aber Superstar hat kaum Resell-Nachfrage.",
+   "risk": "Retail noch nicht bekannt.",
+   "tip": "–",
+   "ok": false,
+   "src": [
+    "https://soleback.com/en/articles/sneaker-releases-december-2026"
+   ],
+   "cut": "low",
+   "col": [
+    "#9aa3a8",
+    "#2f6b3a",
+    "#f4f4f4"
+   ]
+  },
+  {
+   "id": "aj8-hornets",
+   "name": "Air Jordan 8 Retro",
+   "nick": "Hornets",
+   "brand": "Jordan",
+   "sku": "JF9225-001",
+   "date": "2027-01-02",
+   "time": "09:00",
+   "usd": 215,
+   "eur": 215,
+   "lo": 170,
+   "hi": 220,
+   "rec": "nein",
+   "heat": 40,
+   "stock": "General Release",
+   "where": "SNKRS, Jordan-Händler",
+   "why": "Chris-Paul-PE-inspirierter AJ8, aber AJ8 hat wenig Resell-Druck.",
+   "risk": "Sale-Kandidat.",
+   "tip": "–",
+   "ok": true,
+   "src": [
+    "https://sneakerbardetroit.com/air-jordan-8-hornets-2027/"
+   ],
+   "cut": "mid",
+   "col": [
+    "#1a1a1a",
+    "#00788c",
+    "#f2a900"
+   ]
+  },
+  {
+   "id": "aj14-chartreuse",
+   "name": "Air Jordan 14 Retro",
+   "nick": "Chartreuse",
+   "brand": "Jordan",
+   "sku": "IX0206-001",
+   "date": "2027-01-09",
+   "time": "09:00",
+   "usd": 215,
+   "eur": 215,
+   "lo": 160,
+   "hi": 210,
+   "rec": "nein",
+   "heat": 35,
+   "stock": "General Release",
+   "where": "SNKRS, Jordan-Händler",
+   "why": "AJ14-Retros fallen meist unter Retail.",
+   "risk": "Quellen nennen 9. oder 16. Januar.",
+   "tip": "–",
+   "ok": false,
+   "src": [
+    "https://justfreshkicks.com/air-jordan-release-dates/"
+   ],
+   "cut": "low",
+   "col": [
+    "#4a4d50",
+    "#c8e03c",
+    "#1c1c1c"
+   ]
+  },
+  {
+   "id": "aj4-spotlight",
+   "name": "Air Jordan 4 Retro (W)",
+   "nick": "Spotlight",
+   "brand": "Jordan",
+   "sku": "HV0823-002",
+   "date": "2027-01-15",
+   "time": "09:00",
+   "usd": 220,
+   "eur": 220,
+   "lo": 220,
+   "hi": 280,
+   "rec": "nein",
+   "heat": 65,
+   "stock": "Women's",
+   "where": "SNKRS, Jordan-Händler",
+   "why": "Schwarz/Silber-AJ4 in Women's – große Größen gehen an Männer.",
+   "risk": "Nach Gebühren nur in sehr großen Größen ein kleiner Gewinn.",
+   "tip": "Nur große Größen.",
+   "ok": true,
+   "src": [
+    "https://justfreshkicks.com/air-jordan-release-dates/"
+   ],
+   "cut": "mid",
+   "col": [
+    "#1c1c1c",
+    "#c0c4c8",
+    "#e6e6e6"
+   ]
+  },
+  {
+   "id": "aj3-utility",
+   "name": "Air Jordan 3 Retro",
+   "nick": "Utility",
+   "brand": "Jordan",
+   "sku": "IX0198-001",
+   "date": "2027-01-16",
+   "time": "09:00",
+   "usd": 215,
+   "eur": 215,
+   "lo": 160,
+   "hi": 210,
+   "rec": "nein",
+   "heat": 35,
+   "stock": "General Release",
+   "where": "SNKRS, Jordan-Händler",
+   "why": "Gewöhnlicher AJ3 ohne Collab.",
+   "risk": "Sale-Kandidat.",
+   "tip": "–",
+   "ok": true,
+   "src": [
+    "https://justfreshkicks.com/air-jordan-release-dates/"
+   ],
+   "cut": "mid",
+   "col": [
+    "#1c1c1c",
+    "#d4202c",
+    "#f0f0f0"
+   ]
+  },
+  {
+   "id": "aj3-fty",
+   "name": "Air Jordan 3 Retro",
+   "nick": "Free The Youth",
+   "brand": "Jordan",
+   "sku": "IU0737-001",
+   "date": "2027-01-22",
+   "time": "09:00",
+   "usd": 225,
+   "eur": 225,
+   "lo": 240,
+   "hi": 320,
+   "rec": "vielleicht",
+   "heat": 65,
+   "stock": "Collab, Stückzahl unklar",
+   "where": "Free The Youth, SNKRS",
+   "why": "Collab-AJ3s halten ihren Wert meist besser als GRs.",
+   "risk": "Details und Stückzahl noch unklar.",
+   "tip": "Bei Raffles mitmachen, kurz vorher Hype prüfen.",
+   "ok": false,
+   "src": [
+    "https://www.soleretriever.com/sneaker-release-dates/jordan"
+   ],
+   "cut": "mid",
+   "col": [
+    "#2a2a2a",
+    "#e7e2d6",
+    "#f0ece4"
+   ]
+  },
+  {
+   "id": "aj12-obsidian",
+   "name": "Air Jordan 12 Retro OG",
+   "nick": "Obsidian",
+   "brand": "Jordan",
+   "sku": "CT8013-401",
+   "date": "2027-01-23",
+   "time": "09:00",
+   "usd": 215,
+   "eur": 215,
+   "lo": 180,
+   "hi": 230,
+   "rec": "nein",
+   "heat": 50,
+   "stock": "General Release",
+   "where": "SNKRS, Jordan-Händler",
+   "why": "Beliebte OG-Farbe, aber großer Retro-Run.",
+   "risk": "Kaum Marge nach Gebühren.",
+   "tip": "–",
+   "ok": true,
+   "src": [
+    "https://www.soleretriever.com/sneaker-release-dates/jordan"
+   ],
+   "cut": "mid",
+   "col": [
+    "#1f2a44",
+    "#8fb8de",
+    "#f4f4f4"
+   ]
+  },
+  {
+   "id": "aj4-musik",
+   "name": "Air Jordan 4 Retro OG",
+   "nick": "Musik",
+   "brand": "Jordan",
+   "sku": "JA8136-200",
+   "date": "2027-01-30",
+   "time": "09:00",
+   "usd": 230,
+   "eur": 230,
+   "lo": 210,
+   "hi": 270,
+   "rec": "nein",
+   "heat": 60,
+   "stock": "General Release, volle Größenrange",
+   "where": "Nike, Foot Locker u. a.",
+   "why": "Auffälliges Hip-Hop-Design, aber offizieller General Release.",
+   "risk": "Viel Ware → wenig Marge.",
+   "tip": "Nur wenn der Hype kurz vorher deutlich steigt.",
+   "ok": true,
+   "src": [
+    "https://justfreshkicks.com/air-jordan-4-musik-ja8136-200/"
+   ],
+   "cut": "mid",
+   "col": [
+    "#c9b48a",
+    "#d4a72c",
+    "#1c1c1c"
+   ]
+  },
+  {
+   "id": "moma-aj1",
+   "name": "MoMA x Air Jordan 1 High OG",
+   "nick": "3 Farben",
+   "brand": "Jordan",
+   "sku": "JF3014-001/-002/-003",
+   "date": "2027-03-20",
+   "time": "",
+   "usd": 205,
+   "eur": 205,
+   "lo": 280,
+   "hi": 400,
+   "rec": "ja",
+   "heat": 93,
+   "stock": "Vermutlich MoMA-exklusiv + SNKRS",
+   "where": "MoMA Design Store, SNKRS",
+   "why": "Erste MoMA-Jordan-Collab, AJ1 High OG, 10 Jahre Nike x MoMA.",
+   "risk": "Datum nicht offiziell bestätigt.",
+   "tip": "MoMA-Newsletter abonnieren.",
+   "ok": false,
+   "src": [
+    "https://www.hotnewhiphop.com/1014776-moma-x-air-jordan-1-high-sneaker-news",
+    "https://sneakernews.com/2026/08/19/moma-air-jordan-1-2027/"
+   ],
+   "cut": "high",
+   "col": [
+    "#1a1a1a",
+    "#e8722a",
+    "#f4f4f4"
+   ],
+   "raffles": [
+    {
+     "shop": "MoMA Design Store",
+     "url": "https://store.moma.org",
+     "status": "bald",
+     "note": "Newsletter abonnieren, Release-Modus noch offen"
+    }
+   ]
+  },
+  {
+   "id": "ts-flea",
+   "name": "Travis Scott x CPFM x Nike Flea 1",
+   "nick": "Cactus Jack",
+   "brand": "Nike",
+   "sku": "IX7250-200",
+   "date": null,
+   "dlabel": "Frühjahr 2027",
+   "time": "",
+   "usd": 180,
+   "eur": 180,
+   "lo": 350,
+   "hi": 550,
+   "rec": "ja",
+   "heat": 95,
+   "stock": "Travis + CPFM + Nike, sehr gefragt",
+   "where": "SNKRS, Travis-Scott-Shop, CPFM",
+   "why": "Drei der größten Namen in einem Schuh – Travis-Collabs verkaufen sich praktisch immer über Retail.",
+   "risk": "Kein genaues Datum.",
+   "tip": "Travis-Shop-Newsletter + SNKRS-Benachrichtigung an.",
+   "ok": false,
+   "src": [
+    "https://hypebeast.com/2026/5/travis-scott-cpfm-nike-flea-1-cactus-jack-spring-2027-ix7250-200-release-info-reports"
+   ],
+   "cut": "low",
+   "col": [
+    "#b8a77a",
+    "#2f3b2c",
+    "#e8dfcf"
+   ]
+  },
+  {
+   "id": "ts-aj1-chicago",
+   "name": "Travis Scott x Air Jordan 1 Low OG",
+   "nick": "Chicago",
+   "brand": "Jordan",
+   "sku": "TBA",
+   "date": null,
+   "dlabel": "2027",
+   "time": "",
+   "usd": 150,
+   "eur": 150,
+   "lo": 600,
+   "hi": 900,
+   "rec": "ja",
+   "heat": 96,
+   "stock": "Leak, extrem gefragt",
+   "where": "Travis-Scott-Shop, SNKRS",
+   "why": "Chicago-Farbe auf dem Travis AJ1 Low – das wohl begehrteste Paar 2027.",
+   "risk": "Nur Leaks; Datum und Preis nicht offiziell.",
+   "tip": "Bei jeder Raffle eintragen.",
+   "ok": false,
+   "src": [
+    "https://sneakernews.com/2026/09/14/travis-scott-air-jordan-1-low-og-red-chicago/"
+   ],
+   "cut": "low",
+   "col": [
+    "#f4f2ec",
+    "#c8102e",
+    "#efe6d2"
+   ]
+  },
+  {
+   "id": "crazy-flames",
+   "name": "Jalen Williams x adidas Crazy Energy",
+   "nick": "Flames",
+   "brand": "adidas",
+   "sku": "HQ5571",
+   "date": "2026-12-15",
+   "time": "",
+   "usd": 150,
+   "eur": 150,
+   "lo": 110,
+   "hi": 150,
+   "rec": "nein",
+   "heat": 30,
+   "stock": "Breit",
+   "where": "adidas",
+   "why": "Performance-Signature ohne Resell-Markt.",
+   "risk": "–",
+   "tip": "–",
+   "ok": true,
+   "src": [
+    "https://www.dripunc.com/release-dates/"
+   ],
+   "cut": "low",
+   "col": [
+    "#e2412b",
+    "#f7b32b",
+    "#1c1c1c"
+   ]
+  }
+ ]
+}
