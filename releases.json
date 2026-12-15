@@ -597,6 +597,38 @@
     "#f7b32b",
     "#1c1c1c"
    ]
+  },
+  {
+   "id": "street-souk-af1",
+   "name": "Street Souk x Nike Air Force 1 Low",
+   "nick": "Slime Greens",
+   "brand": "Nike",
+   "sku": "IO4366-300",
+   "date": "2026-12-21",
+   "time": "09:00",
+   "usd": 130,
+   "eur": 150,
+   "lo": 230,
+   "hi": 330,
+   "rec": "ja",
+   "heat": 82,
+   "stock": "Limitiert, Collab mit Lagos-Streetwear-Convention",
+   "where": "SNKRS (Drop am 21.12.)",
+   "why": "Erste Street-Souk-Collab mit Nike, Croc-Leder in knalligem Grün. Auf StockX wird er vor Release schon für rund 377 € gehandelt – mehr als das Doppelte des Retails.",
+   "risk": "Vorverkaufspreise fallen nach dem Release oft deutlich; AF1-Collabs haben meist größere Stückzahlen als Jordans.",
+   "tip": "Bei SNKRS am 21.12. um 9:00 mitmachen und in den ersten Tagen verkaufen.",
+   "ok": true,
+   "src": [
+    "https://www.complex.com/sneakers/a/victor-deng/street-souk-nike-air-force-1-low-release-date-io4366-300",
+    "https://www.soleretriever.com/news/articles/street-souk-nike-air-force-1-release-date-december-2026"
+   ],
+   "cut": "low",
+   "col": [
+    "#f4f4f4",
+    "#3ccf3c",
+    "#3ccf3c"
+   ],
+   "img": "shoes/street-souk-af1.jpg"
   }
  ]
 }
