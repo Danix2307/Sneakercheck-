@@ -487,7 +487,8 @@ window.addEventListener('hashchange',route);
 /* ---- Start ---- */
 try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 lsLoad();
-fetch('releases.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.releases)&&j.releases.length){REL=j.releases;if(j.stand)$('#stand').textContent=j.stand;fillPick();render()}}).catch(()=>{});
+const loadRel=()=>fetch('releases.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.releases)&&j.releases.length){REL=j.releases;if(j.stand)$('#stand').textContent=j.stand;fillPick();render()}}).catch(()=>{});
+loadRel();document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadRel()});window.addEventListener('pageshow',e=>{if(e.persisted)loadRel()});
 $('#c-fee').value=SET.fee;$('#c-ship').value=SET.ship;fillPick();route();render();
 setInterval(()=>{renderReleases();if(!$('#v-merkliste').hidden)renderWatch()},60000);
 
